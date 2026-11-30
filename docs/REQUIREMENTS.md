@@ -6,7 +6,7 @@ The canonical product definition is [PRODUCT.md](./PRODUCT.md). This document tr
 
 All requirements, tasks, and test cases below are planned specifications. No product behavior is claimed implemented and no listed test is claimed executed.
 
-M1.2 design corrections authorized after independent review are in progress; final human approval remains pending. No application or database implementation exists.
+M1.2 UX and Architecture was approved by the developer on 2026-11-30. M1.3 technical-foundation implementation is authorized and in progress; no authentication, database migration, or product-feature implementation is in scope.
 
 - Functional IDs: `FR-xx`; non-functional IDs: `NFR-xx`.
 - User stories: `US-xx`.

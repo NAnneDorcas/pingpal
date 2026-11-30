@@ -100,6 +100,32 @@ Each dated entry records the state at that time; later entries supersede earlier
 - Keep milestone approval distinct from implementation and test completion; an approved design does not establish that its controls or product behavior have been built or tested.
 - Next: await separate authorization before starting M1.3.
 
+## 2026-11-30 — M1.3 technical foundation implementation
+
+### Verified observations
+
+- The developer authorized M1.3 implementation with Node.js 24.15.0 and npm 11.13.0, required reproducible `npm ci`, the approved teal/navy S-01 landing page, optional Supabase setup, unit/E2E/accessibility/CI checks, and explicitly excluded M2 functionality, live Supabase configuration, commit, push, and deployment.
+- On 2026-11-30, the developer approved M1.3 after accepting the targeted review corrections and validation report; M1.1, M1.2, and M1.3 are now approved, completing Milestone 1. M2 remains unstarted.
+- The application foundation, responsive landing page, accessible navigation, honest deferred routes, optional lazy Supabase client, test setup, npm lockfile, CI workflow, and local setup guide were implemented. No authentication, migrations, functional profiles/discovery, messaging, or moderation were added.
+- `npm ci` succeeded with 253 packages added and npm reported zero vulnerabilities. The first final `npm ci` attempt failed with Windows `EPERM` while unlinking the Lightning CSS native module because the Vite development server was still running; stopping Vite released the file and the retry succeeded.
+- `npm run lint`, `npm run typecheck`, `npm run test:unit` (3 files, 8 tests), `npm run build`, and `npm run test:e2e` (4 Playwright tests) all passed on the final implementation.
+- The Playwright suite verified approved content, mobile-menu navigation to an honest deferred page, no horizontal overflow at 360×800 and 1280×800, and no serious or critical axe-core violations on the landing state.
+- The running page was visually inspected from browser screenshots captured at 360×800 and 1280×800. The mobile page stacks the calls to action and content card; desktop shows horizontal navigation, a two-column hero, and a three-card sports section. Neither viewport had horizontal overflow.
+- The browser was started without Supabase credentials and rendered the landing page. This validates startup without credentials, not connectivity or authorization against a Supabase project.
+- GitHub Actions CI configuration was added but no hosted workflow run was triggered or observed. Lighthouse, a separate dependency audit, security/RLS tests, real-user usability testing, and M2 feature tests were not run.
+- A focused code review identified that the Supabase client passed all of `import.meta.env`, the collapsed mobile menu pointed `aria-controls` at an unmounted element, the axe smoke test covered only the default desktop viewport, and CI used the rolling `ubuntu-latest` label.
+- The authorized correction now projects only the approved Supabase URL and publishable-key variables, keeps the mobile navigation mounted with the native `hidden` state, tests axe in mobile open/closed states and verifies hidden links are skipped by keyboard focus, and selects `ubuntu-24.04`. The latter improves reproducibility but does not freeze the hosted image; action SHA pinning remains deferred to M5.
+- After these corrections, `npm run lint`, `npm run typecheck`, `npm run test:unit` (3 files, 8 tests), `npm run build` (99 modules), and `npm run test:e2e` (5 tests) all passed. Mobile axe scans found no serious or critical violations with navigation both closed and open.
+
+### Lessons and follow-up
+
+- On Windows, a running Vite process can hold a native dependency file and prevent `npm ci` from replacing it; stop local processes before performing a clean reinstall.
+- `npm ci` provides a reproducibility check against the committed lockfile; record the successful result separately from an earlier failed attempt and its cause.
+- Automated responsive overflow checks complement, but do not replace, visual inspection at the approved viewport sizes.
+- Test accessibility in the actual responsive states: a desktop scan will not exercise controls hidden at desktop breakpoints.
+- Passing only the explicitly approved environment values to configuration code reduces the impact of future accidental `VITE_` variables.
+- M1.3 was approved on 2026-11-30, completing Milestone 1. Hosted CI, Lighthouse, security/RLS, usability, and other unperformed checks remain unrun; milestone approval does not satisfy those release gates. Do not start M2 or commit, push, or deploy without separate authorization.
+
 ## Future entries
 
 For each later session, add the actual date, session identifier, evidence source, observation, lesson, and follow-up. If no new lesson is supported by evidence, record that none was identified rather than filling the record with speculation.

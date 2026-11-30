@@ -28,11 +28,11 @@ The initial repository README described a human-controlled workflow using Claude
 
 ## Development status
 
-M1.1 — Documentation and Governance and M1.2 — UX and Architecture are implemented, reviewed, and approved (2026-11-30). M1.3 has not started. No application has been initialized.
+M1.1 — Documentation and Governance, M1.2 — UX and Architecture, and M1.3 — Technical Foundation are implemented, reviewed, and approved (2026-11-30). Milestone 1 is complete. M2 has not started.
 
 The five milestones are M1 Foundation and governance (M1.1 Documentation and governance, M1.2 UX and architecture, M1.3 Technical foundation), M2 Authentication and profiles, M3 Player discovery, M4 Messaging and safety, and M5 Release readiness. Each stage requires its own human review and approval.
 
-No application code or product-test results are claimed. Validation targets are not measured results; checks are marked planned until actually run.
+M1.3 introduces only the technical foundation and landing experience; no authentication, profiles, discovery, messaging, moderation, or product-feature test results are claimed. Validation targets are not measured results. Actual M1.3 check outcomes are recorded in the [session report](./docs/sessions/2026-11-30-m1.3-technical-foundation.md); checks not run remain pending.
 
 ## Documentation
 
@@ -41,8 +41,9 @@ No application code or product-test results are claimed. Validation targets are 
 - [Problem definition](./docs/PROBLEM_DEFINITION.md) and [requirements](./docs/REQUIREMENTS.md)
 - [UX specification](./docs/UX.md), [wireframe gallery](./docs/wireframes/README.md), and [architecture](./docs/ARCHITECTURE.md)
 - [Validation strategy](./docs/VALIDATION.md), [test plan](./docs/TESTPLAN.md), and [usability protocols](./docs/USABILITY_TEST_PLAN.md)
+- [Local setup](./docs/SETUP.md)
 - [Decisions](./docs/DECISIONS.md), [contribution rules](./docs/CONTRIBUTIONS.md), and [learning record](./docs/LEARNINGS.md)
 - [Agent workflow](./AGENTS.md) and [Copilot instructions](./.github/copilot-instructions.md)
 - [Session records](./docs/sessions/README.md) and [correspondence policy](./docs/letters/README.md)
 
-M1.2 is approved. M1.3 setup instructions will be documented only after that stage is separately approved and implemented.
+Milestone 1 is approved. M1.3 setup instructions are documented in [docs/SETUP.md](./docs/SETUP.md); its implementation, validation, and approval are recorded in [the M1.3 session record](./docs/sessions/2026-11-30-m1.3-technical-foundation.md).

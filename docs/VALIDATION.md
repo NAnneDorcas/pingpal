@@ -4,7 +4,7 @@ The canonical requirements and planned case IDs are in [REQUIREMENTS.md](./REQUI
 
 ## Status
 
-This is the M1.2 validation plan. It does not claim that the application, database, or usability testing exists. M1.2 validation is limited to documentation, SVG, links, palette contrast, and traceability checks that were actually run and reported in the session record.
+This document records the approved validation strategy established in M1.2 and actual technical-foundation checks completed in M1.3. The developer approved M1.3 on 2026-11-30, completing Milestone 1. M1.2 evidence is limited to the documentation/design checks reported in its session record. M1.3 application evidence is recorded below; database, product-feature, and usability testing are not claimed. Approval does not convert unperformed validation into passed results.
 
 ## Quality layers and gates
 
@@ -103,6 +103,27 @@ Record the exact prompt actually used, actual response/findings, human dispositi
 ## M1.2 evidence register
 
 No application or product tests are executed in M1.2. The completion report/session record will list only actual documentation, link, SVG/XML, and contrast checks, including command/output status. Lighthouse, axe-core against an application, unit/integration/E2E, dependency audits, RLS tests, auth/messaging privacy tests, and participant studies remain **not run** until their dependencies and approvals exist.
+
+## M1.3 technical-foundation evidence — 2026-11-30
+
+After the focused M1.3 code review and the authorized corrections, these local checks were run:
+
+| Command/check | Outcome |
+|---|---|
+| `npm run lint` | Passed |
+| `npm run typecheck` | Passed |
+| `npm run test:unit` | Passed: 3 test files, 8 tests |
+| `npm run build` | Passed: Vite 8.4.0 transformed 99 modules |
+| `npm run test:e2e` | Passed: 5 Playwright tests |
+| axe-core at 1280×800 | No serious or critical violations on the landing state |
+| axe-core at 360×800, navigation closed and open | No serious or critical violations in either state |
+| Mobile closed-menu keyboard focus check | Passed: Tab from the menu button skips the hidden navigation links and focuses the first landing-page action |
+
+The mobile checks also verify that `aria-controls` resolves to the mounted navigation element, `aria-expanded` matches the closed/open state, and the navigation links are hidden or visible as expected. The hidden state uses the native `hidden` attribute, removing its links from sequential keyboard focus.
+
+The CI workflow now selects `ubuntu-24.04` instead of the rolling `ubuntu-latest` label. This improves runner-version reproducibility, but GitHub-hosted images continue to receive updates and are not immutable. Action SHA pinning is deferred to M5. No hosted CI run was triggered; this evidence is from local checks only.
+
+No Supabase project, credentials, database/RLS tests, authentication/profile/discovery/messaging/moderation tests, Lighthouse run, dedicated dependency-security review, or usability study was performed. These results validate only the M1.3 technical foundation and do not establish product, backend-security, or release readiness.
 
 ## Release-gate dependencies
 

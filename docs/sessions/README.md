@@ -18,4 +18,4 @@ This directory records completed PingPal development sessions, not plans or inve
 
 Separate plans from completed work. If a check fails or is blocked, record that plainly. Do not include secrets, unnecessary personal data, fabricated usability participants/feedback, or unsupported individual contribution claims. Cross-link relevant requirement, task, and test IDs.
 
-See the [initial M1.1 implementation record](./2026-11-30-m1.1-documentation-governance.md), the [M1.1 documentation-review/correction record](./2026-11-30-m1.1-corrections-review.md), and the [M1.2 UX and architecture design record](./2026-11-30-m1.2-ux-architecture.md).
+See the [initial M1.1 implementation record](./2026-11-30-m1.1-documentation-governance.md), the [M1.1 documentation-review/correction record](./2026-11-30-m1.1-corrections-review.md), the [M1.2 UX and architecture design record](./2026-11-30-m1.2-ux-architecture.md), and the [M1.3 technical-foundation record](./2026-11-30-m1.3-technical-foundation.md).

@@ -1,6 +1,6 @@
 # PingPal roadmap
 
-This roadmap defines five outcome-based milestones. Dates and completion claims are intentionally omitted until agreed and evidenced. Every M1 substage has its own review gate; completing a stage does not authorize the next.
+This roadmap defines five outcome-based milestones. Dates and completion claims are recorded only when agreed and evidenced. Every M1 substage has its own review gate; completing a stage does not authorize the next.
 The canonical product definition is [docs/PRODUCT.md](./docs/PRODUCT.md).
 
 | Milestone | Outcome | Main scope | Gate |
@@ -23,7 +23,9 @@ Create hypothetical personas, complete journeys, paired mobile/desktop SVG wiref
 
 ### M1.3 — Technical foundation
 
-Initialize React, TypeScript, Vite, React Router, Tailwind, npm/package-lock, safe Supabase environment handling, ESLint, TypeScript checks, Vitest, Playwright, axe-core, GitHub Actions CI, and an accessible responsive shell. Run relevant validation and report exact results. **Status: not started; pending M1.2 human review and separate explicit approval.**
+Initialize React, TypeScript, Vite, React Router, Tailwind, npm/package-lock, safe Supabase environment handling, ESLint, TypeScript checks, Vitest, Playwright, axe-core, GitHub Actions CI, and an accessible responsive shell. Run relevant validation and report exact results. **Status: implemented, reviewed, and approved by the developer on 2026-11-30. M2 remains unstarted.**
+
+**Milestone 1 status:** M1.1, M1.2, and M1.3 are approved; Milestone 1 is complete as of 2026-11-30. Remaining release-readiness, security, usability, performance, and operational validation remains outstanding.
 
 ## Cross-milestone validation gates
 

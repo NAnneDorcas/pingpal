@@ -4,7 +4,7 @@ The canonical product and privacy scope is [PRODUCT.md](./PRODUCT.md); numbered 
 
 ## Status and evidence
 
-- M1.2 design correction pass authorized after independent review; final human approval remains pending.
+- M1.2 UX and Architecture was approved by the developer on 2026-11-30. The specifications below remain design requirements, not evidence that product features are implemented.
 - Personas, journeys, and content examples below are hypotheses derived from the approved product brief.
 - All player names and profile content in wireframes are fictional.
 - No interviews, usability sessions, participant feedback, product implementation, or measured UX results are claimed.

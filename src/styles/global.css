@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-ink: #172033;
+  --color-muted-ink: #475569;
+  --color-divider: #cbd5e1;
+  --color-control-border: #64748b;
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-focus-link: #1d4ed8;
+  --color-warm-accent: #e8a15b;
+  --color-error: #b42318;
+  --color-success: #166534;
+  --color-warning: #854d0e;
+  --font-sans: system-ui, "Segoe UI", Arial, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus-link);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    z-index: 50;
+    top: 0.75rem;
+    left: 0.75rem;
+    transform: translateY(-180%);
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    padding: 0.75rem 1rem;
+    color: var(--color-ink);
+    font-weight: 700;
+    box-shadow: 0 2px 12px rgb(23 32 51 / 18%);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .nav-link {
+    border-radius: 0.25rem;
+    color: var(--color-ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+  }
+
+  .button-primary,
+  .button-secondary {
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    padding: 0.7rem 1.15rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .button-primary {
+    background: var(--color-primary);
+    color: var(--color-surface);
+  }
+
+  .button-primary:hover {
+    background: var(--color-primary-hover);
+  }
+
+  .button-secondary {
+    border: 2px solid var(--color-primary);
+    background: var(--color-surface);
+    color: var(--color-primary-hover);
+  }
+
+  .button-secondary:hover {
+    background: var(--color-canvas);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

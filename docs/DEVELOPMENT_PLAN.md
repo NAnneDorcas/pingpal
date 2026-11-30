@@ -5,7 +5,7 @@
 This is the sanitized, repository-preserved version of the approved development plan. It contains project decisions and stage gates, not machine-specific workspace details or credentials.
 
 - Current status: M1.1 — Documentation and Governance was implemented, reviewed, and approved by the developer on 2026-11-30.
-- M1.2 — UX and Architecture was implemented, reviewed, and approved by the developer on 2026-11-30. M1.3 has not started.
+- M1.2 — UX and Architecture and M1.3 — Technical Foundation were implemented, reviewed, and approved by the developer on 2026-11-30. M1.1 is also approved; Milestone 1 is complete. M2 has not started.
 - This is a new PingPal implementation. Do not reuse source code from the previous project or use Lovable.
 - The original planning artifact outside the repository is preserved unchanged.
 
@@ -131,8 +131,8 @@ This is a proposed future structure, not a claim that application files or direc
 - [ARCHITECTURE.md](./ARCHITECTURE.md): system, data, RLS, realtime, deployment, and security boundaries, with six SVG diagrams.
 - [DECISIONS.md](./DECISIONS.md): dated decisions, alternatives, consequences, and pending approvals.
 - [LEARNINGS.md](./LEARNINGS.md): evidence-based lessons maintained throughout development.
-- [VALIDATION.md](./VALIDATION.md), [TESTPLAN.md](./TESTPLAN.md), and [USABILITY_TEST_PLAN.md](./USABILITY_TEST_PLAN.md): planned test strategy, traceability, Copilot-assisted review process, and separate hallway/client study protocols. No application or user tests are claimed as run.
-- `docs/SETUP.md`: verified development setup and commands. Planned for M1.3.
+- [VALIDATION.md](./VALIDATION.md), [TESTPLAN.md](./TESTPLAN.md), and [USABILITY_TEST_PLAN.md](./USABILITY_TEST_PLAN.md): planned test strategy, traceability, Copilot-assisted review process, and separate hallway/client study protocols. M1.3 foundation checks are reported in the [M1.3 session record](./sessions/2026-11-30-m1.3-technical-foundation.md); no product-feature or user tests are claimed as run.
+- [SETUP.md](./SETUP.md): verified development setup, environment behavior, and commands.
 - [CONTRIBUTIONS.md](./CONTRIBUTIONS.md): original team acknowledgement and evidence-based contribution rules.
 - [Session records](./sessions/README.md) and [correspondence guidance](./letters/README.md): factual development history and privacy-conscious correspondence handling.
 
@@ -156,11 +156,11 @@ Acceptance: concrete self-contained paired SVG wireframes viewable on GitHub, al
 
 **M1.3 Technical foundation**
 
-Deliver React/TypeScript/Vite, React Router, Tailwind, npm lockfile, safe Supabase environment boundary, ESLint/type checks, Vitest, Playwright, axe-core, CI, and an accessible responsive shell.
+Deliver React/TypeScript/Vite, React Router, Tailwind, npm lockfile, safe optional Supabase environment boundary, ESLint/type checks, Vitest, Playwright, axe-core, CI, an accessible responsive shell, and the S-01 landing page. Use honest placeholders for later-milestone routes; do not implement authentication, migrations, functional profiles/discovery, messaging, or moderation.
 
-Acceptance: clean-checkout setup and required checks are reproducible; shell meets agreed layout/accessibility checks; results have evidence and limitations. No feature-level test is called passed before execution.
+Acceptance: clean-checkout setup and required checks are reproducible; shell and S-01 landing page meet approved layout/accessibility checks; app starts without Supabase credentials; results have evidence and limitations. No feature-level test is called passed before execution. Status: implemented, locally validated, and approved by the developer on 2026-11-30. See [the M1.3 session record](./sessions/2026-11-30-m1.3-technical-foundation.md) for evidence and limitations.
 
-M1.2 is approved. M1.3 has not started and requires separate explicit approval.
+M1.1, M1.2, and M1.3 are approved; Milestone 1 is complete. M2 has not started.
 
 ### M2 — Authentication and profiles
 
