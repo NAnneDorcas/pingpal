@@ -33,14 +33,17 @@ These values are planning estimates, not independently verified research. Keep t
 
 ## Core product capabilities
 
-- Register, log in, and log out. Users must be at least 18 years old; registration requires successful email verification before account-only access.
-- Create and edit a player profile.
-- Discover public player profiles and filter by city, sport, and skill level.
-- Public contact information is hidden by default and strictly opt-in. Registration email is never public.
+- Register, log in, and log out. Registration requires an explicit 18+ self-declaration and successful email verification before account-only access. Self-declaration is not age verification; no date of birth is collected.
+- Passwords contain at least 12 Unicode code points; password text is not trimmed or normalized before authentication.
+- Create and edit a player profile containing a display name, one primary city, one or more supported sports with one skill level per selected sport, an optional biography of at most 300 Unicode code points, optional contact methods, and the last profile-update date.
+- Player avatars are generated from display-name initials. Profile-image upload and image storage are out of scope for the MVP.
+- Discover public player profiles by display-name search and city, sport, and skill-level filters.
+- Optional public contact methods are phone, Instagram, and Telegram. Each is hidden by default and requires explicit opt-in before appearing publicly. Registration email, dates of birth, precise home addresses, and private authentication information are never public.
 - Display the last profile-update date; if unavailable, display **“Not available”**.
-- Exchange private, one-to-one, text-only in-app messages and view conversation history. Only verified, authenticated users may initiate conversations; no separate acceptance request is required for the MVP.
+- Exchange private, one-to-one, text-only in-app messages and view conversation history. Only verified, authenticated, 18+-eligible users may initiate conversations; no separate acceptance request is required for the MVP. Users cannot message themselves, and only one conversation may exist per pair of users.
+- Messages are at most 2,000 Unicode code points. Empty and Unicode-whitespace-only messages are rejected; valid message text is otherwise preserved without trimming or normalization.
 - See unread-message indicators.
-- Blocking prevents new messages in both directions. Existing conversation history remains accessible to its authorized participants after blocking, but sending is disabled.
+- Blocking prevents new messages in both directions. Existing conversation history remains accessible to its authorized participants after blocking, but sending is disabled. A user may remove their own block; this does not remove a block independently created by the other participant.
 - Report profiles and individual messages. Reports are accessible only to authorized administrators; reported users cannot access confidential reporter information.
 - Request account and public-profile deletion.
 - Apply server-enforced message rate limits and abuse prevention.
@@ -63,6 +66,8 @@ Coaching, court bookings, payments/subscriptions, push notifications, sports out
 
 ## Discovery filter semantics
 
+- A display-name search may be combined with the city, sport, and skill filters. Trim leading and trailing Unicode `White_Space` characters from the query; an empty result does not restrict results.
+- Normalize display names and queries to `NFC(CaseFold(NFC(value)))` using locale-independent Unicode default full case folding, then use substring matching over the resulting code-point sequence. Trim only leading/trailing Unicode `White_Space`; do not remove diacritics, transliterate, or collapse internal whitespace. Pin the Unicode data version for the client/server implementation and test identical behavior at both boundaries.
 - Selected city, sport, and skill-level categories combine with AND.
 - Multiple selected values within one category combine with OR.
 - A selected sport and skill level must match the same player-sport record.
@@ -72,13 +77,15 @@ Coaching, court bookings, payments/subscriptions, push notifications, sports out
 
 ## Safety and report review
 
-Players can submit a report about a profile or an individual message. The reported person cannot access the report or confidential reporter information. The proposed review workflow is: (1) submit a report and show the reporter a neutral receipt; (2) store it in a restricted queue accessible only to authorized administrators; (3) an authorized administrator reviews the report and relevant context under a documented access policy; (4) record a resolution and any permitted action; and (5) restrict report access to authorized administrators throughout. Do not promise response times or outcomes until approved. Duplicate submissions by the same reporter about the same report subject while an earlier report is open or under review should be linked to the existing case; independent reports from different reporters remain separate and confidential.
+Players can submit a report about a specific profile or a specific message. A reporter may have only one unresolved report per exact subject; separate messages, including messages from the same player, and a profile report are separate subjects. Different reporters may report the same subject. A new report may be submitted after the previous report is resolved. Concurrent duplicate submissions must produce one unresolved record and the same neutral, privacy-preserving receipt. Report evidence preservation and deletion follow the retention policy to be approved before real-user release.
+
+The proposed review workflow is: (1) submit a report and show the reporter a neutral receipt; (2) store it in a restricted queue accessible only to authorized administrators; (3) an authorized administrator reviews the report and relevant context under a documented access policy; (4) record a resolution and any permitted action; and (5) restrict report access to authorized administrators throughout. The receipt confirms submission only; it does not reveal other reporters, case details, outcomes, or response times.
 
 This workflow is a proposed operational design for documentation. Administrator roles, report categories, retention periods, appeal/notification policy, and legal/privacy obligations remain release-gate decisions.
 
 ## Open decisions before implementation or real-user release
 
-- The age-assurance method must enforce the 18+ eligibility rule while minimizing retained personal data; the method is not yet selected.
+- Stronger age-assurance methods beyond the approved registration self-declaration, if required, must be selected without unnecessary data collection; self-declaration is not verified age assurance.
 - Numeric message/report rate limits and abuse response thresholds must be selected and tested before real-user release.
 - Report categories, administrator authorization and staffing, retention periods, deletion processing, and applicable legal/privacy obligations remain pending.
 - Prefer an EU-based Supabase hosting region; confirm the available region and residency implications before real-user release.
@@ -86,3 +93,11 @@ This workflow is a proposed operational design for documentation. Administrator 
 ## Success measures and validation status
 
 The primary intended outcome is partner discovery in under five minutes during usability evaluation. Approved validation targets are Lighthouse performance ≥90, Lighthouse accessibility ≥95, and zero serious or critical axe-core violations. These are targets, not measured results. The supplied baseline estimates are not validated. Measurement definition, consent, privacy safeguards, and usability evaluation are planned work; no success or user feedback is claimed yet.
+
+## Text and identity conventions
+
+- Count password, biography, and message lengths as Unicode code points (Unicode scalar values), not UTF-16 code units, grapheme clusters, bytes, or visual glyphs. Biography text is counted after NFC normalization; password and message text are counted exactly as entered and are not normalized.
+- Password validation requires at least 12 code points and adds no other password composition rule in this product decision.
+- For messages, reject empty input and input consisting solely of Unicode `White_Space` characters. Preserve all other message text exactly.
+- Generate a text avatar from the display-name initials; no profile-image upload or image storage is used. Select and test the exact initial-extraction convention for multi-token, non-ASCII, and emoji names before implementation.
+- Search uses `NFC(CaseFold(NFC(value)))` with locale-independent Unicode default full case folding, followed by code-point substring matching. Trim only leading/trailing Unicode `White_Space`; do not remove accents, transliterate, or collapse internal whitespace. Pin the Unicode data version and ensure client/server parity before implementation.

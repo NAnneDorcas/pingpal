@@ -16,12 +16,12 @@ Supported sports: Table Tennis, Tennis, Badminton, Padel, and Pickleball. Suppor
 
 Functional scope:
 
-- Registration for users aged 18 or older; login and logout. Successful email verification is required before account-only access.
-- Player profile creation, editing, and requests to delete the account/public profile.
-- Public player discovery with approved city, sport, and skill filters.
-- Public contact details are hidden by default and strictly opt-in. Show the last profile-update date, or “Not available” when unavailable.
-- Private, one-to-one, text-only real-time messaging, conversation history, and unread indicators. Only verified, authenticated users may initiate; no separate acceptance request is required for the MVP.
-- Blocking prevents new messages in both directions. Existing history remains accessible to authorized participants after blocking, but sending is disabled.
+- Registration requires explicit 18+ self-declaration (not age verification) and successful email verification before account-only access; login/logout are in scope. No date of birth is collected.
+- Player profiles contain display name, one primary city, one or more sports and one skill level per selected sport, optional short biography, opt-in contacts, and last update date; owners can edit and request account/public-profile deletion.
+- Public player discovery supports display-name search and the approved city/sport/skill filters.
+- Optional phone, Instagram, and Telegram contact details are hidden by default and strictly opt-in. Show the last profile-update date, or “Not available” when unavailable.
+- Private, one-to-one, text-only real-time messaging, conversation history, and unread indicators. Only verified, authenticated users with a recorded 18+ self-declaration may initiate; no separate acceptance request is required for the MVP. Self-messaging and duplicate conversations are prohibited.
+- Blocking prevents new messages in both directions. Existing history remains accessible to authorized participants after blocking, but sending is disabled. A user can remove only their own block; an independent opposing block remains effective.
 - Users can report profiles and individual messages. Reports are accessible only to authorized administrators; reported users cannot access confidential reporter information.
 - Server-enforced messaging rate limits and abuse prevention.
 - Responsive mobile and desktop interfaces.
@@ -34,7 +34,7 @@ The owner supplied these estimated baselines: partner discovery takes 24–72 ho
 
 ## Proposed technology
 
-The selected direction is React, TypeScript, Vite, Tailwind CSS, Supabase (Auth, PostgreSQL, Realtime), Vitest, Playwright, axe-core, Lighthouse, and GitHub Actions. React Router and npm with `package-lock.json` are selected for the technical-foundation stage. Prefer an EU-based Supabase hosting region; exact region selection remains pending. Supabase is expected to use PostgreSQL Row Level Security as an authorization boundary; schema and policies require separate design and review before implementation.
+The selected direction is React, TypeScript, Vite, React Router, Tailwind CSS, npm with `package-lock.json`, Supabase Auth/PostgreSQL/Realtime, Vitest, Playwright, axe-core, Lighthouse, and GitHub Actions. PostgreSQL RPC plus RLS is the approved initial server-side authorization approach; the M1.2 schema/policy proposal is documentation only and must be reviewed before implementation. Prefer an EU-based Supabase hosting region; exact region selection remains pending.
 
 Rationale: Vite supports a focused client application without introducing an unneeded server framework; React Router supports planned multi-screen navigation; Supabase combines identity, relational persistence, and realtime delivery; npm provides a conventional locked dependency workflow. Prefer EU hosting, but select the exact available region during approved technical setup. Tailwind CSS version, Node version, Supabase local-development setup, hosting, and deployment remain to be decided/documented in the appropriate later stage.
 
@@ -58,22 +58,22 @@ GitHub Copilot is the selected AI development assistant. For every task, present
 ### M1 — Foundation and governance
 
 - **M1.1 Documentation and governance:** README, agent instructions, product/problem definition, numbered requirements and measurable stories, event-storming hypothesis, traceability, five-stage roadmap, gate reporting, and learning/session practices. M1.1 was implemented, reviewed, and approved by the developer on 2026-11-30.
-- **M1.2 UX and architecture:** personas, full journeys, actual mobile/desktop wireframes, screens and states, navigation, accessibility, usability scenarios, messaging flows, system architecture, proposed schema/security boundaries, and validation strategy. Requires approval after M1.1.
+- **M1.2 UX and architecture:** hypothetical personas, full journeys, paired mobile/desktop wireframes for the fourteen requested screens, navigation/states/messaging flows, accessibility, separate usability protocols, system architecture, proposed schema/security boundaries, six SVG diagrams, and validation/traceability. Implemented, reviewed, and approved by the developer on 2026-11-30.
 - **M1.3 Technical foundation:** React/TypeScript/Vite, React Router, Tailwind, npm lockfile, safe Supabase environment boundary, ESLint/type checks, Vitest, Playwright, axe-core, CI, accessible responsive shell, and relevant validation. Requires approval after M1.2.
 
-M1.2 and M1.3 have not started.
+M1.2 is approved. No application has been initialized. M1.3 has not started and requires separate explicit approval.
 
 ### M2 — Authentication and player profiles
 
-Implement the approved 18+ eligibility gate and email/password registration with successful email verification, login/logout, protected routes, owner-only profile editing, supported city/sport/skill selections, opt-in public contact fields, and account/public-profile deletion requests. Approve the age-assurance method before implementation and resolve deletion/retention handling before real-user release.
+Implement the approved email/password registration with explicit 18+ self-declaration and successful email verification, login/logout, protected routes, owner-only profile editing, supported city/sport/skill selections, opt-in public contact fields, and account/public-profile deletion requests. Self-declaration is not age verification; approve any stronger age-assurance method before implementation if required and resolve deletion/retention handling before real-user release.
 
 ### M3 — Player discovery
 
-Implement public profiles without registration email, the approved city/sport/skill filter semantics, responsive profile/listing views, and clear loading, empty, success, and error states. Display the required last profile-update date or “Not available”; document its visual format in the UX stage.
+Implement public profiles without registration email, approved display-name search, city/sport/skill filter semantics, responsive profile/listing views, and clear loading, empty, success, and error states. Display the required last profile-update date or “Not available”; use matching semantics approved from the UX proposal.
 
 ### M4 — Private messaging and safety
 
-Implement verified-user one-to-one text conversations, persisted/realtime history, unread indicators, bidirectional blocking with authorized history retained and sending disabled, profile/message reports, and server-side rate limits/abuse prevention. Before implementation, approve the remaining report categories/admin operations and numeric rate limits; resolve retention, deletion handling, and legal/privacy obligations before real-user release.
+Implement verified-user one-to-one text conversations with unique participant pairs, persisted/realtime history, unread indicators, bidirectional blocking/unblocking with authorized history retained and sending disabled, profile/message reports, and server-side rate limits/abuse prevention. Before implementation, approve the remaining report categories/admin operations and numeric rate limits; resolve retention, deletion handling, and legal/privacy obligations before real-user release.
 
 ### M5 — Release readiness and validation
 
@@ -98,4 +98,4 @@ Keep `docs/LEARNINGS.md` and records in `docs/sessions/` current with actual dat
 
 ## Current status
 
-M1.1 — Documentation and Governance was approved on 2026-11-30. M1.2 and M1.3 have not started and require separate explicit approval. No product features are claimed as implemented by the documentation stage.
+M1.1 — Documentation and Governance and M1.2 — UX and Architecture were approved on 2026-11-30. M1.3 has not started. No application or product feature is claimed as implemented.

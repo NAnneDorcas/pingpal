@@ -19,11 +19,11 @@ Complete README, AGENTS.md, Copilot instructions, project plan, roadmap, product
 
 ### M1.2 — UX and architecture
 
-Create personas, complete journeys, actual mobile and desktop wireframes, screen specifications, navigation, loading/empty/error/success states, private messaging flows, accessibility requirements, and usability scenarios. Document system architecture, proposed database schema/security boundaries, and validation/testing strategy. **Status: not started; requires separate explicit approval.**
+Create hypothetical personas, complete journeys, paired mobile/desktop SVG wireframes for all fourteen requested screens, navigation and loading/empty/error/success/blocked/restricted states, private messaging/safety flows, accessibility requirements, and separate usability protocols. Document system architecture, proposed normalized database schema/RLS/security boundaries, six SVG diagrams, validation/testing strategy, and traceability. **Status: implemented, reviewed, and approved by the developer on 2026-11-30. No application is initialized.**
 
 ### M1.3 — Technical foundation
 
-Initialize React, TypeScript, Vite, React Router, Tailwind, npm/package-lock, safe Supabase environment handling, ESLint, TypeScript checks, Vitest, Playwright, axe-core, GitHub Actions CI, and an accessible responsive shell. Run relevant validation and report exact results. **Status: not started; pending M1.2 review and separate explicit approval.**
+Initialize React, TypeScript, Vite, React Router, Tailwind, npm/package-lock, safe Supabase environment handling, ESLint, TypeScript checks, Vitest, Playwright, axe-core, GitHub Actions CI, and an accessible responsive shell. Run relevant validation and report exact results. **Status: not started; pending M1.2 human review and separate explicit approval.**
 
 ## Cross-milestone validation gates
 

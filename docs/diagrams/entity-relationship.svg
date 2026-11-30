@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1370" viewBox="0 0 1800 1370" role="img" aria-labelledby="title desc">
+<title id="title">PingPal proposed entity relationship diagram</title>
+<desc id="desc">Spaced entity groups for identity and profiles, serialized two-party messaging with sequence and read markers, transaction-safe rate state, exact-subject report deduplication, and account operations. Relationship paths are labeled and public views exclude private fields.</desc>
+<style>text{font-family:system-ui,Segoe UI,Arial,sans-serif;fill:#172033}.title{font-size:30px;font-weight:700}.group{font-size:20px;font-weight:700}.table{font-size:17px;font-weight:700}.field{font-size:14px}.label{font-size:13px;font-weight:700;fill:#475569}.box{fill:#fff;stroke:#0F766E;stroke-width:2.5}.private{fill:#FFF7ED;stroke:#E8A15B;stroke-width:2}.soft{fill:#F8FAFC;stroke:#CBD5E1;stroke-width:2}.edge{stroke:#475569;stroke-width:2.2;fill:none;marker-end:url(#arrow)}.edge2{stroke:#64748B;stroke-width:2;fill:none;marker-end:url(#arrow)}</style>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<rect width="1800" height="1370" fill="#F8FAFC"/>
+<text x="40" y="52" class="title">PingPal · Proposed normalized schema (ERD)</text>
+<text x="40" y="82" class="field">Green outline: profile/messaging entity · amber fill: private or restricted data · relationship labels show cardinality/constraint.</text>
+
+<text x="40" y="120" class="group">Identity and profiles</text>
+<rect x="40" y="140" width="280" height="125" rx="12" class="private"/>
+<text x="60" y="171" class="table">auth.users</text><text x="60" y="199" class="field">PK id · private email</text><text x="60" y="224" class="field">Auth-owned identity</text><text x="60" y="248" class="field">Never in public projection</text>
+<rect x="400" y="140" width="380" height="150" rx="12" class="box"/>
+<text x="422" y="171" class="table">player_profiles</text><text x="422" y="199" class="field">PK/FK user_id · display_name</text><text x="422" y="224" class="field">server-derived Unicode search key</text><text x="422" y="249" class="field">primary_city · short_bio ≤300 code points</text><text x="422" y="274" class="field">created_at · updated_at</text>
+<rect x="900" y="140" width="320" height="140" rx="12" class="box"/>
+<text x="922" y="171" class="table">player_sports</text><text x="922" y="199" class="field">PK id · FK profile user_id</text><text x="922" y="224" class="field">sport · skill_level</text><text x="922" y="249" class="field">UNIQUE(user_id, sport)</text>
+<rect x="1320" y="140" width="400" height="140" rx="12" class="private"/>
+<text x="1342" y="171" class="table">profile_contacts</text><text x="1342" y="199" class="field">PK id · FK profile user_id</text><text x="1342" y="224" class="field">kind · value · is_public DEFAULT false</text><text x="1342" y="249" class="field">UNIQUE(user_id, kind) · no email</text>
+<rect x="40" y="335" width="280" height="110" rx="12" class="private"/>
+<text x="60" y="367" class="table">eligibility_declarations</text><text x="60" y="395" class="field">PK/FK user_id</text><text x="60" y="420" class="field">18+ attested · declared_at</text>
+<path d="M320 202 L400 202" class="edge"/><text x="328" y="190" class="label">1:1</text>
+<path d="M780 202 L900 202" class="edge"/><text x="817" y="190" class="label">1:N sports</text>
+<path d="M590 290 L590 315 L1520 315 L1520 280" class="edge2"/><text x="1035" y="308" class="label">1:N contacts</text>
+<path d="M180 265 L180 335" class="edge"/><text x="193" y="308" class="label">1:1 attestation</text>
+
+<text x="40" y="495" class="group">Private one-to-one messaging and server state</text>
+<rect x="40" y="525" width="360" height="170" rx="12" class="box"/>
+<text x="62" y="558" class="table">conversations</text><text x="62" y="586" class="field">PK id · participant_low_id FK</text><text x="62" y="611" class="field">participant_high_id FK · created_by FK</text><text x="62" y="636" class="field">CHECK distinct/sorted · UNIQUE pair</text><text x="62" y="666" class="field">last_message_sequence bigint (locked)</text>
+<rect x="500" y="525" width="390" height="170" rx="12" class="box"/>
+<text x="522" y="558" class="table">messages</text><text x="522" y="586" class="field">PK id · FK conversation_id · sender_id</text><text x="522" y="611" class="field">sequence bigint · UNIQUE(conversation_id, sequence)</text><text x="522" y="636" class="field">body: 1–2,000 code points; not whitespace-only</text><text x="522" y="666" class="field">sequence assigned atomically; created_at informational</text>
+<rect x="990" y="525" width="370" height="170" rx="12" class="private"/>
+<text x="1012" y="558" class="table">conversation_read_state</text><text x="1012" y="586" class="field">PK (conversation_id, user_id)</text><text x="1012" y="611" class="field">FK conversation + participant user</text><text x="1012" y="636" class="field">last_read_sequence bigint DEFAULT 0</text><text x="1012" y="666" class="field">monotonic; unread is incoming seq &gt; marker</text>
+<rect x="1460" y="525" width="300" height="170" rx="12" class="private"/>
+<text x="1482" y="558" class="table">message_rate_state</text><text x="1482" y="586" class="field">PK/FK sender user_id</text><text x="1482" y="611" class="field">window_started_at · accepted_count</text><text x="1482" y="636" class="field">one row/sender; atomic upsert</text><text x="1482" y="666" class="field">threshold/window pending</text>
+<path d="M400 610 L500 610" class="edge"/><text x="425" y="598" class="label">1:N messages</text>
+<path d="M220 695 L220 725 L1175 725 L1175 695" class="edge2"/><text x="640" y="718" class="label">1:2 participant read markers</text>
+<rect x="40" y="760" width="360" height="120" rx="12" class="private"/>
+<text x="62" y="793" class="table">blocks</text><text x="62" y="821" class="field">PK (blocker_id, blocked_id) · both user FKs</text><text x="62" y="846" class="field">directional; pair lock shared by send/block</text>
+<rect x="500" y="760" width="1260" height="120" rx="12" class="soft"/>
+<text x="524" y="793" class="table">Transaction serialization (design note)</text><text x="524" y="821" class="field">send, block, unblock, and conversation creation acquire the same transaction-level advisory lock derived from the sorted user pair.</text><text x="524" y="846" class="field">Then lock conversation/rate rows in fixed order; authorize, check both blocks, reserve rate state, allocate sequence, insert or roll back.</text>
+
+<text x="40" y="915" class="group">Restricted report and account operations</text>
+<rect x="40" y="970" width="400" height="185" rx="12" class="private"/>
+<text x="62" y="1003" class="table">report_cases</text><text x="62" y="1031" class="field">PK id · FK reporter_id</text><text x="62" y="1056" class="field">exact profile subject XOR message subject</text><text x="62" y="1081" class="field">status · category · timestamps</text><text x="62" y="1110" class="field">partial unique reporter+profile if unresolved</text><text x="62" y="1135" class="field">partial unique reporter+message if unresolved</text>
+<rect x="520" y="970" width="370" height="150" rx="12" class="private"/>
+<text x="542" y="1003" class="table">report_submissions</text><text x="542" y="1031" class="field">PK id · FK case_id/reporter_id</text><text x="542" y="1056" class="field">restricted evidence/context</text><text x="542" y="1081" class="field">retention policy pending; no period implied</text>
+<rect x="990" y="970" width="370" height="150" rx="12" class="private"/>
+<text x="1012" y="1003" class="table">report_actions</text><text x="1012" y="1031" class="field">PK id · FK case_id/admin_user_id</text><text x="1012" y="1056" class="field">action · resolution_note</text><text x="1012" y="1081" class="field">authorized review only</text>
+<rect x="1460" y="970" width="300" height="150" rx="12" class="private"/>
+<text x="1482" y="1003" class="table">moderation_roles</text><text x="1482" y="1031" class="field">PK (user_id, role)</text><text x="1482" y="1056" class="field">granted_by · granted_at</text><text x="1482" y="1081" class="field">no self-grant</text>
+<path d="M440 1050 L520 1050" class="edge"/><text x="454" y="1038" class="label">1:N evidence</text>
+<path d="M240 970 L240 950 L1175 950 L1175 970" class="edge2"/><text x="690" y="944" class="label">1:N review actions</text>
+<rect x="40" y="1190" width="400" height="115" rx="12" class="private"/>
+<text x="62" y="1223" class="table">account_deletion_requests</text><text x="62" y="1251" class="field">PK id · FK user_id · status</text><text x="62" y="1277" class="field">processing/retention policy pending</text>
+<text x="520" y="1230" class="field">A report subject is one exact profile or message.</text><text x="520" y="1258" class="field">Unresolved means open/in_review; resolved subjects may be reported again.</text>
+<text x="520" y="1290" class="field">Public views contain only approved profile fields and opted-in contacts; private Auth and report data are excluded.</text>
+</svg>

@@ -1,0 +1,109 @@
+# PingPal validation strategy
+
+The canonical requirements and planned case IDs are in [REQUIREMENTS.md](./REQUIREMENTS.md); execution detail is in [TESTPLAN.md](./TESTPLAN.md), and research protocols are in [USABILITY_TEST_PLAN.md](./USABILITY_TEST_PLAN.md).
+
+## Status
+
+This is the M1.2 validation plan. It does not claim that the application, database, or usability testing exists. M1.2 validation is limited to documentation, SVG, links, palette contrast, and traceability checks that were actually run and reported in the session record.
+
+## Quality layers and gates
+
+| Layer | Planned method | Acceptance / evidence |
+|---|---|---|
+| Static quality | ESLint and TypeScript checks | Exact commands, tool versions, exit status, and diagnostics reported. Planned for technical foundation. |
+| Production build | Vite production build | Successful build against approved code; not run in M1.2. |
+| Unit | Vitest | Filter combination, same-record matching, approved Unicode search normalization, eligibility form, and block-state decisions. |
+| Integration | Local Supabase/PostgreSQL and RLS roles | Positive and negative queries/functions for each role; no production data. |
+| End-to-end | Playwright | Registration/verification, profile, discovery, inbox/conversation, block/unblock, report, and deletion-request journeys. |
+| Accessibility | axe-core, Lighthouse, keyboard/manual inspection | Zero serious/critical axe findings; Lighthouse accessibility ≥95; WCAG 2.2 AA target with manual keyboard review. |
+| Performance | Lighthouse on production build | Performance ≥90 per agreed core route and device mode; detailed conditions below. |
+| Dependency security | npm audit and approved dependency review once a lockfile exists | Record exact package/tool versions, findings, disposition, and retest. No dependency installation/audit in M1.2. |
+| Privacy/security | RLS, RPC privilege, auth, messaging and report access tests | All unauthorized paths denied, public email excluded, rate/block checks non-bypassable, moderator roles non-self-grantable. |
+| Usability | Separate hallway and prospective-client protocols | Actual consented participants, dates, tasks, timings, sample limits, and anonymized feedback only. No sessions in M1.2. |
+| AI-assisted review | GitHub Copilot-assisted review plus developer disposition | Preserve actual prompt, returned findings, human decision, corrections, and retest. Copilot is supplementary, not a test oracle. |
+
+## Approved product targets
+
+These are targets, not measured results:
+
+- Partner discovery median time **under 300 seconds**.
+- Lighthouse performance **at least 90**.
+- Lighthouse accessibility **at least 95**.
+- **Zero serious or critical axe-core violations**.
+- Core responsive layouts without horizontal overflow at 360 CSS px and 1280 CSS px.
+
+## Reproducible accessibility and performance conditions
+
+### Lighthouse
+
+After an application and production preview exist:
+
+1. Build the production bundle; record commit/revision, Node, package manager, browser, Lighthouse version, and build command.
+2. Test the agreed core routes at 360×800 mobile and 1280×800 desktop.
+3. Use cold cache and the documented default Lighthouse throttling; record any deviations and all settings.
+4. Run three independent checks for each route/device mode; report every score and the median per route/mode.
+5. Performance median must be ≥90 and accessibility median ≥95 for each agreed route/device mode. Do not average away a failed route or device mode.
+6. Preserve reports without personal data; do not claim a target met until the actual run succeeds.
+
+### axe-core and manual accessibility
+
+- Record axe-core version, page route, viewport, state, and impact for each finding.
+- Check the core registration, discovery/filter, profile, inbox/conversation, report, and deletion flows.
+- Acceptance is zero serious/critical findings. Remediate and rerun after changes.
+- Add keyboard-only checks for focus order/visibility, dialog focus, labels, error association, live regions, reduced motion, and responsive reflow.
+- Contrast must be checked for actual foreground/background pairs and meaningful controls, not inferred from token names. Record computed WCAG ratios and the required threshold: 4.5:1 normal text; 3:1 large text and meaningful controls/graphics.
+
+### M1.2 palette contrast verification
+
+The approved palette was calculated using WCAG 2.x relative luminance (sRGB channel linearization and `(Llighter + 0.05) / (Ldarker + 0.05)`). These are computed color-pair results, not a Lighthouse/axe application test.
+
+| Foreground on background | Computed contrast | WCAG AA use |
+|---|---:|---|
+| `#172033` on `#FFFFFF` | 16.27:1 | Normal text — passes 4.5:1 |
+| `#172033` on `#F8FAFC` | 15.55:1 | Normal text — passes 4.5:1 |
+| `#475569` on `#FFFFFF` | 7.58:1 | Normal text — passes 4.5:1 |
+| `#475569` on `#F8FAFC` | 7.24:1 | Normal text — passes 4.5:1 |
+| `#FFFFFF` on `#0F766E` | 5.47:1 | Button text — passes 4.5:1 |
+| `#FFFFFF` on `#115E59` | 7.58:1 | Hover button text — passes 4.5:1 |
+| `#1D4ED8` on `#FFFFFF` | 6.70:1 | Link/focus text — passes 4.5:1 |
+| `#B42318` on `#FFFFFF` | 6.57:1 | Error text — passes 4.5:1 |
+| `#166534` on `#FFFFFF` | 7.13:1 | Success text — passes 4.5:1 |
+| `#854D0E` on `#FFFFFF` | 6.85:1 | Warning text — passes 4.5:1 |
+| `#172033` on `#E8A15B` | 7.50:1 | Accent text pairing — passes 4.5:1 |
+| `#64748B` on `#FFFFFF` | 4.76:1 | Essential control outline — passes 3:1 |
+| `#64748B` on `#F8FAFC` | 4.55:1 | Essential control outline — passes 3:1 |
+| `#CBD5E1` on `#FFFFFF` | 1.48:1 | Fails as essential control outline; use for decorative dividers only |
+| `#94A3B8` on `#FFFFFF` | 2.56:1 | Fails 3:1 control-outline target; replaced by `#64748B` in wireframes |
+
+The wireframe input/select borders use `#64748B`; `#CBD5E1` remains for non-essential card/divider outlines. Color-only status is not used. Recompute the final rendered palette if tokens change.
+
+## Privacy and security validation matrix
+
+Use only fictional records and a local/test Supabase project approved for testing. At minimum test:
+
+- Anonymous public read returns explicit profile fields and opted-in contact fields only; no auth email, DOB, home address, private notes, report data, or service credentials.
+- Profile owner can update own data; anonymous and other-user writes fail at the database boundary.
+- Verified + 18+ attested users can initiate; unverified, non-attested, anonymous, self-target, and blocked initiation attempts fail.
+- Concurrent/repeated creation for a canonical user pair results in one two-person conversation; third participant and self-pair fail.
+- Participant reads/writes work; nonparticipants cannot query history, send messages, or subscribe to Realtime.
+- Direct message table inserts cannot bypass rate limits or either-direction block checks.
+- Blocking preserves existing authorized history but prevents sending both ways; unblocking one directional row leaves an opposite-direction block effective.
+- Reporter and reported player cannot read report cases or reporter identity; authorized admin can review/resolve; ordinary users cannot self-grant moderator status.
+- Duplicate-report handling enforces one unresolved report per reporter and exact subject without disclosing case state or other reporters.
+- Deletion request does not imply immediate deletion; retention/deletion policy is a pre-release gate.
+
+## GitHub Copilot-assisted review protocol
+
+When code exists, use a task-bounded prompt such as:
+
+> Review only the approved PingPal diff for authorization and privacy defects affecting [specific requirement IDs]. Do not make changes. Trace each finding to the exact changed line and relevant requirement; distinguish exploitable defects from suggestions; state assumptions and tests needed. Do not infer that a test passed.
+
+Record the exact prompt actually used, actual response/findings, human disposition, any approved correction, and retest command/result. Do not pre-populate hypothetical findings as actual. Copilot reviews must not send repository code or credentials to an unapproved external system.
+
+## M1.2 evidence register
+
+No application or product tests are executed in M1.2. The completion report/session record will list only actual documentation, link, SVG/XML, and contrast checks, including command/output status. Lighthouse, axe-core against an application, unit/integration/E2E, dependency audits, RLS tests, auth/messaging privacy tests, and participant studies remain **not run** until their dependencies and approvals exist.
+
+## Release-gate dependencies
+
+Before real users: select age-assurance method if stronger than self-declaration; approve rate thresholds/abuse operations; report categories, moderator authorization and operational workflow; account/message/report retention and deletion; applicable legal/privacy obligations; and an EU hosting region. Record these as decisions before configuring services or claiming release readiness.

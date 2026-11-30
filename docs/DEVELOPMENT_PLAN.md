@@ -5,7 +5,7 @@
 This is the sanitized, repository-preserved version of the approved development plan. It contains project decisions and stage gates, not machine-specific workspace details or credentials.
 
 - Current status: M1.1 — Documentation and Governance was implemented, reviewed, and approved by the developer on 2026-11-30.
-- M1.2 and M1.3 have not started.
+- M1.2 — UX and Architecture was implemented, reviewed, and approved by the developer on 2026-11-30. M1.3 has not started.
 - This is a new PingPal implementation. Do not reuse source code from the previous project or use Lovable.
 - The original planning artifact outside the repository is preserved unchanged.
 
@@ -37,12 +37,12 @@ The intended partner-discovery outcome is under five minutes; usability measurem
 
 ### Product scope
 
-- Registration, login, and logout, with registration limited to users aged 18 or older and account use enabled only after email verification succeeds.
-- Create, edit, and request deletion of a player profile.
-- Public discovery and filtering by city, sport, and skill level.
-- Public contact details are hidden by default and displayed only after explicit opt-in.
+- Registration, login, and logout. Registration requires explicit 18+ self-declaration and email verification before account-only access; self-declaration is not age verification and no date of birth is collected.
+- Create/edit a profile with display name, one primary city, one or more supported sports with one skill per sport, optional short bio, optional public contact methods, and profile-update date; request account/public-profile deletion.
+- Public discovery supports display-name search and filtering by city, sport, and skill level.
+- Optional phone, Instagram, and Telegram contact details are hidden by default and displayed only after explicit opt-in.
 - Show the last profile-update date; use the exact fallback text **“Not available”** when no update date exists.
-- Private, one-to-one, text-only in-app messaging between verified, authenticated users. No separate message-acceptance request is required for the MVP.
+- Private, one-to-one, text-only in-app messaging between verified, authenticated users with a recorded 18+ self-declaration. Self-messaging and duplicate conversations are prohibited; no separate message-acceptance request is required for the MVP.
 - Persist conversation history, show unread indicators, and enforce participant authorization.
 - Blocking prevents new messages in both directions while authorized participants retain access to existing conversation history; sending is disabled.
 - Report player profiles and individual messages. Reports are accessible only to authorized administrators, and reported users cannot access confidential reporter information.
@@ -54,7 +54,7 @@ Out of scope: coaching, court bookings, payments/subscriptions, push notificatio
 ## Privacy and security constraints
 
 - Keep registration email private in all public profile/discovery responses.
-- Use a server-enforced 18+ eligibility gate. The precise age-assurance method and minimum-data retention approach must be confirmed before implementation.
+- Enforce verified email plus a server-checked 18+ self-declaration. Self-declaration is not age verification; approve any stronger age-assurance method and minimum-data design before implementation if required.
 - Enforce profile ownership, conversation participation, administrator report access, and message rate limits at the server/database boundary; client checks are not authorization.
 - Enforce abuse prevention and rate limiting on the server. Numeric thresholds remain a release gate.
 - Keep report content and reporter identity confidential from the reported user.
@@ -126,11 +126,12 @@ This is a proposed future structure, not a claim that application files or direc
 - [PRODUCT.md](./PRODUCT.md): canonical product statement, audience, supported markets/sports/levels, scope, and success targets.
 - [PROBLEM_DEFINITION.md](./PROBLEM_DEFINITION.md): problem statement, estimated baselines, evidence limits, and event-storming hypothesis.
 - [REQUIREMENTS.md](./REQUIREMENTS.md): numbered requirements, measurable user stories, acceptance criteria, and requirement/story/task/test traceability.
-- `docs/UX.md`: personas, journeys, actual mobile/desktop wireframes, screen specifications, states, accessibility, usability scenarios, and messaging flows. Planned for M1.2.
-- `docs/ARCHITECTURE.md`: system, data, RLS, realtime, and security boundaries. Planned for M1.2.
+- [UX.md](./UX.md): hypothetical personas, journeys, paired mobile/desktop wireframes, screen specifications, states, accessibility, usability scenarios, and messaging flows.
+- [wireframe index](./wireframes/README.md): fourteen required paired SVG screens plus the supplementary restricted moderator review screen.
+- [ARCHITECTURE.md](./ARCHITECTURE.md): system, data, RLS, realtime, deployment, and security boundaries, with six SVG diagrams.
 - [DECISIONS.md](./DECISIONS.md): dated decisions, alternatives, consequences, and pending approvals.
 - [LEARNINGS.md](./LEARNINGS.md): evidence-based lessons maintained throughout development.
-- `docs/VALIDATION.md` and `docs/TESTPLAN.md`: planned test strategy and actual Copilot-assisted review/validation evidence. Planned for M1.2.
+- [VALIDATION.md](./VALIDATION.md), [TESTPLAN.md](./TESTPLAN.md), and [USABILITY_TEST_PLAN.md](./USABILITY_TEST_PLAN.md): planned test strategy, traceability, Copilot-assisted review process, and separate hallway/client study protocols. No application or user tests are claimed as run.
 - `docs/SETUP.md`: verified development setup and commands. Planned for M1.3.
 - [CONTRIBUTIONS.md](./CONTRIBUTIONS.md): original team acknowledgement and evidence-based contribution rules.
 - [Session records](./sessions/README.md) and [correspondence guidance](./letters/README.md): factual development history and privacy-conscious correspondence handling.
@@ -149,9 +150,9 @@ Acceptance: meaningful, linked documents; accurate product facts/estimates and s
 
 **M1.2 UX and architecture**
 
-Deliver personas, complete journeys, actual mobile and desktop wireframes, all screens/navigation/states, messaging interaction flows, accessibility requirements, usability scenarios, system architecture, proposed schema/security boundaries, and validation strategy.
+Deliver hypothetical personas, complete journeys, actual mobile and desktop wireframes for all fourteen requested screens, navigation/states/messaging flows, accessibility requirements, usability scenarios and separate protocols, system architecture, proposed normalized schema/security boundaries, six architecture diagrams, and validation strategy.
 
-Acceptance: concrete wireframes, all core flows/states trace to requirements, sensitive-data/authorization boundaries documented, and all unrun user research/tests labelled planned.
+Acceptance: concrete self-contained paired SVG wireframes viewable on GitHub, all core flows/states trace to requirements, sensitive-data/authorization boundaries documented, WCAG contrast ratios checked, and all unrun user research/tests labelled planned. Status: implemented, reviewed, and approved by the developer on 2026-11-30. Application, security, and usability tests not performed during M1.2 remain unrun.
 
 **M1.3 Technical foundation**
 
@@ -159,19 +160,19 @@ Deliver React/TypeScript/Vite, React Router, Tailwind, npm lockfile, safe Supaba
 
 Acceptance: clean-checkout setup and required checks are reproducible; shell meets agreed layout/accessibility checks; results have evidence and limitations. No feature-level test is called passed before execution.
 
-M1.2 and M1.3 have not started and require separate explicit approval.
+M1.2 is approved. M1.3 has not started and requires separate explicit approval.
 
 ### M2 — Authentication and profiles
 
-Implement the adult eligibility gate, verified email/password registration, login/logout, owner-only profile editing, supported city/sport/skill values, opt-in public contact, profile update date, and account/profile deletion requests. Gate: auth, ownership, age, privacy, and deletion-request acceptance checks.
+Implement the verified email/password registration, explicit 18+ self-declaration, login/logout, owner-only profile editing, supported city/sport/skill values, opt-in phone/Instagram/Telegram public contacts, profile update date, and account/profile deletion requests. Self-declaration is not age verification; gate: auth, ownership, privacy, and deletion-request acceptance checks. Any stronger age-assurance method requires separate approval.
 
 ### M3 — Player discovery
 
-Implement public profiles without registration email, filtering, recency display, and responsive loading/empty/error/success states. Filter semantics: AND across city/sport/skill categories, OR among selected values within one category, and sport/skill must match the same player-sport record. Gate: filter tests, privacy tests, and usability evaluation plan/results.
+Implement public profiles without registration email, display-name search, city/sport/skill filtering, recency display, and responsive loading/empty/error/success states. Filter semantics: AND across city/sport/skill categories, OR among selected values within one category, and sport/skill must match the same player-sport record. Gate: approved search semantics, filter tests, privacy tests, and usability evaluation plan/results.
 
 ### M4 — Private messaging and safety
 
-Implement verified-user one-to-one text conversations, persisted/realtime history, unread indicators, bidirectional blocking, profile/message reports, administrator-only report access, duplicate-report handling, server-side rate limits, and abuse prevention. Gate: RLS, privacy, report-workflow, rate-limit, and messaging acceptance tests.
+Implement verified-user one-to-one text conversations with unique participant pairs, persisted/realtime history, unread indicators, bidirectional blocking/unblocking, profile/message reports, administrator-only report access, duplicate-report handling, server-side rate limits, and abuse prevention. Gate: RLS, privacy, report-workflow, rate-limit, and messaging acceptance tests.
 
 ### M5 — Release readiness and validation
 

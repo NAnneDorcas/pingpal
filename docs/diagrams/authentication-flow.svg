@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">PingPal authentication and eligibility flow</title><desc id="desc">Registration requires explicit 18-plus self-declaration, Auth email verification, and server-side eligibility checks. No DOB is collected; route guards do not authorize actions.</desc>
+<style>text{font-family:system-ui,Segoe UI,Arial,sans-serif;fill:#172033}.title{font-size:27px;font-weight:700}.label{font-size:16px;font-weight:700}.small{font-size:13px}.box{fill:#fff;stroke:#0F766E;stroke-width:2.5}.soft{fill:#F8FAFC;stroke:#CBD5E1;stroke-width:2}.warn{fill:#FFF7ED;stroke:#E8A15B;stroke-width:2}.line{stroke:#475569;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.deny{stroke:#B42318;stroke-width:2.5;fill:none;marker-end:url(#redarrow)}</style>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker><marker id="redarrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#B42318"/></marker></defs>
+<rect width="1200" height="760" fill="#F8FAFC"/><text x="35" y="48" class="title">PingPal · Registration and verification (proposed)</text>
+<rect x="55" y="116" width="230" height="95" rx="12" class="box"/><text x="80" y="153" class="label">Registration form</text><text x="80" y="177" class="small">Email + explicit 18+ check</text><text x="80" y="198" class="small">Password minimum: 12 code points</text>
+<rect x="355" y="116" width="230" height="95" rx="12" class="box"/><text x="380" y="153" class="label">Record declaration</text><text x="380" y="181" class="small">true + timestamp; no DOB</text>
+<rect x="655" y="116" width="230" height="95" rx="12" class="box"/><text x="680" y="153" class="label">Supabase Auth</text><text x="680" y="181" class="small">Send verification email</text>
+<rect x="955" y="116" width="205" height="95" rx="12" class="box"/><text x="980" y="153" class="label">Verify link</text><text x="980" y="181" class="small">Confirmed identity</text>
+<path d="M285 163 L355 163" class="line"/><path d="M585 163 L655 163" class="line"/><path d="M885 163 L955 163" class="line"/>
+<rect x="285" y="313" width="295" height="108" rx="12" class="warn"/><text x="308" y="351" class="label">Unchecked / under 18</text><text x="308" y="379" class="small">Reject registration; collect no DOB.</text><text x="308" y="402" class="small">Self-declaration is not verification.</text>
+<path d="M170 211 L170 365 L285 365" class="deny"/><text x="76" y="291" class="small" fill="#B42318">No declaration</text>
+<rect x="655" y="313" width="330" height="108" rx="12" class="box"/><text x="682" y="351" class="label">Protected operation check</text><text x="682" y="379" class="small">Verified Auth identity AND 18+ attestation</text><text x="682" y="402" class="small">plus ownership/role/participant policy</text>
+<path d="M1058 211 L1058 365 L985 365" class="line"/>
+<rect x="655" y="505" width="330" height="108" rx="12" class="box"/><text x="682" y="543" class="label">Account-only access</text><text x="682" y="571" class="small">Profile, discovery-to-message, inbox</text><text x="682" y="594" class="small">Authorized again at server/database</text>
+<path d="M820 421 L820 505" class="line"/>
+<rect x="55" y="505" width="500" height="108" rx="12" class="soft"/><text x="80" y="543" class="label">Email privacy boundary</text><text x="80" y="571" class="small">Registration email stays in Auth/private boundary;</text><text x="80" y="594" class="small">public profile views have no email column or join.</text>
+<text x="55" y="680" class="small">Stronger age assurance, data retention, and legal/privacy review remain pending release decisions.</text>
+<text x="55" y="710" class="small">Frontend route guards are navigation UX only—not authorization.</text>
+</svg>
