@@ -1,0 +1,21 @@
+# Development session records
+
+Use the canonical [PingPal product definition](../PRODUCT.md) when recording product facts.
+
+This directory records completed PingPal development sessions, not plans or invented progress. Each completed session should have one dated Markdown record. Use the actual local session date in the filename and content; never backdate.
+
+## Required record contents
+
+- Session date and objective.
+- Tasks actually completed and files changed.
+- Actual prompts provided to the AI assistant (quote relevant excerpts or identify the actual prompt source; do not reconstruct prompts from memory as verbatim text).
+- Human decisions, approvals, and scope boundaries.
+- What worked and what did not.
+- Problems encountered and solutions implemented.
+- Validation commands/checks actually run and their exact outcomes; explicitly list what was not run.
+- Lessons learned supported by evidence.
+- Next steps, including the approval needed before further work.
+
+Separate plans from completed work. If a check fails or is blocked, record that plainly. Do not include secrets, unnecessary personal data, fabricated usability participants/feedback, or unsupported individual contribution claims. Cross-link relevant requirement, task, and test IDs.
+
+See the [initial M1.1 implementation record](./2026-11-30-m1.1-documentation-governance.md) and the [M1.1 documentation-review/correction record](./2026-11-30-m1.1-corrections-review.md).

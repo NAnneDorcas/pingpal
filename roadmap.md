@@ -1,0 +1,34 @@
+# PingPal roadmap
+
+This roadmap defines five outcome-based milestones. Dates and completion claims are intentionally omitted until agreed and evidenced. Every M1 substage has its own review gate; completing a stage does not authorize the next.
+The canonical product definition is [docs/PRODUCT.md](./docs/PRODUCT.md).
+
+| Milestone | Outcome | Main scope | Gate |
+|---|---|---|---|
+| **M1 — Foundation and governance** | Approved product, UX/architecture, and technical foundation | M1.1 Documentation and governance; M1.2 UX and architecture; M1.3 technical foundation | Review and approve M1.1, then M1.2, then M1.3 independently |
+| **M2 — Authentication and profiles** | Verified player accounts and owner-controlled profiles | Registration/login/logout; profile creation/editing; supported city/sport/skill choices; opt-in contact data | Auth, ownership, and privacy acceptance checks pass |
+| **M3 — Player discovery** | Players can find relevant partners | Public profiles; city/sport/skill filtering; profile recency; responsive loading/empty/error/success states | Discovery requirements and privacy checks pass |
+| **M4 — Messaging and safety** | Players can privately coordinate and manage unsafe interactions | Persisted/realtime one-to-one messages; history; unread indicators; blocking and reporting | Participant-authorization, block/report, and messaging privacy checks pass |
+| **M5 — Release readiness** | Evidence-based release decision | End-to-end quality, accessibility, performance, dependency security, RLS/privacy, real usability, operations | Gate report accepted; any deployment separately approved |
+
+## M1 stage breakdown
+
+### M1.1 — Documentation and governance
+
+Complete README, AGENTS.md, Copilot instructions, project plan, roadmap, product statement, problem definition, numbered functional/non-functional requirements, measurable user stories, traceability, a labelled event-storming hypothesis, gate-report requirements, and learning/session processes. Acknowledge Kishor Sapkota, Anne Dorcas Nguewouo Njamen, and Leon Vabishtshevitsh as the original team without unsupported attribution. **Status: implemented, reviewed, and approved by the developer on 2026-11-30.**
+
+### M1.2 — UX and architecture
+
+Create personas, complete journeys, actual mobile and desktop wireframes, screen specifications, navigation, loading/empty/error/success states, private messaging flows, accessibility requirements, and usability scenarios. Document system architecture, proposed database schema/security boundaries, and validation/testing strategy. **Status: not started; requires separate explicit approval.**
+
+### M1.3 — Technical foundation
+
+Initialize React, TypeScript, Vite, React Router, Tailwind, npm/package-lock, safe Supabase environment handling, ESLint, TypeScript checks, Vitest, Playwright, axe-core, GitHub Actions CI, and an accessible responsive shell. Run relevant validation and report exact results. **Status: not started; pending M1.2 review and separate explicit approval.**
+
+## Cross-milestone validation gates
+
+Approved targets are Lighthouse performance ≥90, Lighthouse accessibility ≥95, zero serious/critical axe-core violations, and partner discovery under five minutes during usability evaluation. Lighthouse runs must use the production build and record route, device mode, viewport, tool/browser versions, cache/throttling conditions, individual runs, and the median of three runs per core route and device mode. Usability sessions must use consenting participants aged 18+ and a fixed discovery task; record actual completion times and participant count.
+
+Planned validation also includes ESLint, TypeScript type checking, production build, Vitest, Playwright, dependency security audits, Supabase RLS tests, authentication/messaging privacy tests, and real usability testing. These are plans, not reported results. Each item is marked passed only after actual successful execution.
+
+No milestone date, user feedback, test result, team contribution, or release status is inferred by this roadmap.
