@@ -23,9 +23,13 @@ Create hypothetical personas, complete journeys, paired mobile/desktop SVG wiref
 
 ### M1.3 — Technical foundation
 
-Initialize React, TypeScript, Vite, React Router, Tailwind, npm/package-lock, safe Supabase environment handling, ESLint, TypeScript checks, Vitest, Playwright, axe-core, GitHub Actions CI, and an accessible responsive shell. Run relevant validation and report exact results. **Status: implemented, reviewed, and approved by the developer on 2026-11-30. M2 remains unstarted.**
+Initialize React, TypeScript, Vite, React Router, Tailwind, npm/package-lock, safe Supabase environment handling, ESLint, TypeScript checks, Vitest, Playwright, axe-core, GitHub Actions CI, and an accessible responsive shell. Run relevant validation and report exact results. **Status: implemented, reviewed, and approved by the developer on 2026-11-30. M2 implementation later began and was approved separately.**
 
 **Milestone 1 status:** M1.1, M1.2, and M1.3 are approved; Milestone 1 is complete as of 2026-11-30. Remaining release-readiness, security, usability, performance, and operational validation remains outstanding.
+
+### M2 — Authentication and player profiles
+
+Implement verified email/password registration, mandatory email verification, login/logout/session restoration, protected routes, owner-controlled profile creation/editing, supported city/sport/skill choices, initials avatars, private-by-default contacts and deletion-request submission. **Status: implemented and approved by the developer on 2026-12-02.** Automated local and hosted authorization checks and developer-reported manual browser validation are distinguished from outstanding email-delivery/SMTP, broader security and usability checks. M3 has not started.
 
 ## Cross-milestone validation gates
 

@@ -162,6 +162,20 @@ Each dated entry records the state at that time; later entries supersede earlier
 - Retry database startup only after Docker's init control API and `_ping` respond successfully. Do not interpret this infrastructure failure as a migration defect.
 - On Windows/x86-64, Docker and the Supabase CLI must be used with amd64 Linux image variants. A zero-byte entrypoint in `storage-api:v1.103.0` and broken pg-meta/Studio entrypoints were reproducible image defects in this environment. The database-only stack became usable after disabling Storage/Vector/Analytics and excluding optional broken UI/meta/edge services; this does not establish those services' compatibility.
 
+## 2026-12-02 — M2 final human approval
+
+### Verified observations
+
+- The developer approved M2 — Authentication and Player Profiles on 2026-12-02.
+- Automated local and hosted checks are recorded separately from developer-reported manual browser validation.
+- Email-delivery/SMTP robustness, broader security testing and real usability evaluation remain outstanding and are not converted into passed results by milestone approval.
+- M3, commit, push and public deployment remain unstarted or separately controlled.
+
+### Lessons and follow-up
+
+- Approval can close implementation scope while preserving separate release and operational gates.
+- A milestone status should distinguish implementation acceptance, automated evidence, and manual validation to prevent unsupported completeness claims.
+
 ## Future entries
 
 For each later session, add the actual date, session identifier, evidence source, observation, lesson, and follow-up. If no new lesson is supported by evidence, record that none was identified rather than filling the record with speculation.

@@ -55,6 +55,7 @@ Dates below are the recorded decision/session date. Do not treat entries as evid
 | D-047 | 2026-12-01 | Local M2 database validation uses the database-only Supabase stack on the Windows x86-64 host. Storage, Vector, Studio, pg-meta, Realtime, and unrelated optional containers are excluded until their image/entrypoint compatibility is resolved; the CLI and pinned application dependencies are not changed. | Confirmed workaround; optional-service compatibility remains pending |
 | D-048 | 2026-12-02 | The existing `pingpal-dev` project reference `pgmkubtixqpsmctcbwdi` reports `eu-west-2` (London), not the approved Stockholm `eu-north-1` region. Hosted migration and environment setup are blocked until an exact Stockholm project is identified and approved. | Region mismatch confirmed; implementation paused |
 | D-049 | 2026-12-02 | Hosted M2 development uses project `pingpal-dev-eu`, project reference `bmkyrrglpkvudzkcckha`, in `eu-north-1` Stockholm. The London project remains untouched. The browser receives only the project URL and publishable key through ignored `.env.local`. | Confirmed |
+| D-050 | 2026-12-02 | The developer granted final human approval to M2 — Authentication and Player Profiles. Approval distinguishes automated local/hosted checks and developer-reported manual browser validation from outstanding email-delivery/SMTP, broader security and usability checks. It does not authorize M3, a commit, push, deployment or a claim that all release gates passed. | Confirmed; M2 approved |
 
 ## Pending decisions and release gates
 

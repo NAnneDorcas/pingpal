@@ -5,7 +5,7 @@
 This is the sanitized, repository-preserved version of the approved development plan. It contains project decisions and stage gates, not machine-specific workspace details or credentials.
 
 - Current status: M1.1 — Documentation and Governance was implemented, reviewed, and approved by the developer on 2026-11-30.
-- M1.2 — UX and Architecture and M1.3 — Technical Foundation were implemented, reviewed, and approved by the developer on 2026-11-30. M1.1 is also approved; Milestone 1 is complete. M2 has not started.
+- M1.2 — UX and Architecture and M1.3 — Technical Foundation were implemented, reviewed, and approved by the developer on 2026-11-30. M1.1 is also approved; Milestone 1 is complete. M2 — Authentication and Player Profiles was implemented and approved on 2026-12-02. M3 has not started.
 - This is a new PingPal implementation. Do not reuse source code from the previous project or use Lovable.
 - The original planning artifact outside the repository is preserved unchanged.
 
@@ -160,11 +160,11 @@ Deliver React/TypeScript/Vite, React Router, Tailwind, npm lockfile, safe option
 
 Acceptance: clean-checkout setup and required checks are reproducible; shell and S-01 landing page meet approved layout/accessibility checks; app starts without Supabase credentials; results have evidence and limitations. No feature-level test is called passed before execution. Status: implemented, locally validated, and approved by the developer on 2026-11-30. See [the M1.3 session record](./sessions/2026-11-30-m1.3-technical-foundation.md) for evidence and limitations.
 
-M1.1, M1.2, and M1.3 are approved; Milestone 1 is complete. M2 has not started.
+M1.1, M1.2, and M1.3 are approved; Milestone 1 is complete. M2 — Authentication and Player Profiles was implemented and approved on 2026-12-02. M3 has not started.
 
 ### M2 — Authentication and profiles
 
-Implement the verified email/password registration, explicit 18+ self-declaration, login/logout, owner-only profile editing, supported city/sport/skill values, opt-in phone/Instagram/Telegram public contacts, profile update date, and account/profile deletion requests. Self-declaration is not age verification; gate: auth, ownership, privacy, and deletion-request acceptance checks. Any stronger age-assurance method requires separate approval.
+Implement the verified email/password registration, explicit 18+ self-declaration, login/logout, owner-only profile editing, supported city/sport/skill values, opt-in phone/Instagram/Telegram public contacts, profile update date, and account/profile deletion requests. **Status: implemented and approved on 2026-12-02.** Self-declaration is not age verification; stronger age-assurance, SMTP/email-delivery robustness, additional security testing and usability evaluation remain pending where separately specified.
 
 ### M3 — Player discovery
 

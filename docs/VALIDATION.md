@@ -149,6 +149,12 @@ No Supabase project, credentials, database/RLS tests, authentication/profile/dis
 | Hosted manual browser account/profile checks | Passed as developer-reported manual validation: fictional registration/email verification, login/logout/session restoration, profile creation/editing, contact visibility/profile ownership and deletion-request submission |
 | Hosted limitation | Email SMTP/delivery robustness and fully automated hosted E2E evidence remain pending controlled email-provider setup; the manual test used an existing fictional verified account |
 
+## M2 final human approval — 2026-12-02
+
+The developer approved M2 — Authentication and Player Profiles on 2026-12-02.
+
+Approval applies to the implementation and the recorded validation evidence only. It does not convert developer-reported manual browser validation into automated test execution, or convert pending email-delivery/SMTP, broader security and usability checks into passed checks.
+
 ## Release-gate dependencies
 
 Before real users: select age-assurance method if stronger than self-declaration; approve rate thresholds/abuse operations; report categories, moderator authorization and operational workflow; account/message/report retention and deletion; applicable legal/privacy obligations; and an EU hosting region. Record these as decisions before configuring services or claiming release readiness.
