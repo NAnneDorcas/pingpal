@@ -61,7 +61,7 @@ GitHub Copilot is the selected AI development assistant. For every task, present
 - **M1.2 UX and architecture:** hypothetical personas, full journeys, paired mobile/desktop wireframes for the fourteen requested screens, navigation/states/messaging flows, accessibility, separate usability protocols, system architecture, proposed schema/security boundaries, six SVG diagrams, and validation/traceability. Implemented, reviewed, and approved by the developer on 2026-11-30.
 - **M1.3 Technical foundation:** React/TypeScript/Vite, React Router, Tailwind, npm lockfile, safe Supabase environment boundary, ESLint/type checks, Vitest, Playwright, axe-core, CI, accessible responsive shell, and relevant validation. Implemented, reviewed, and approved by the developer on 2026-11-30.
 
-M1.1, M1.2, and M1.3 are approved; Milestone 1 is complete (2026-11-30). M2 — Authentication and Player Profiles was implemented and approved by the developer on 2026-12-02. M2 approval preserves outstanding hosted email-delivery/SMTP, security, and usability validation as separate release gates. M3 has not started.
+M1.1, M1.2, and M1.3 are approved; Milestone 1 is complete (2026-11-30). M2 — Authentication and Player Profiles was implemented and approved on 2026-12-02. M3 — Player Discovery and Filtering was implemented and approved by the developer on 2026-12-02. M4 has not started.
 
 ### M2 — Authentication and player profiles
 

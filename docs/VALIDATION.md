@@ -149,6 +149,27 @@ No Supabase project, credentials, database/RLS tests, authentication/profile/dis
 | Hosted manual browser account/profile checks | Passed as developer-reported manual validation: fictional registration/email verification, login/logout/session restoration, profile creation/editing, contact visibility/profile ownership and deletion-request submission |
 | Hosted limitation | Email SMTP/delivery robustness and fully automated hosted E2E evidence remain pending controlled email-provider setup; the manual test used an existing fictional verified account |
 
+## M3 implementation evidence — 2026-12-02
+
+| Command/check | Outcome |
+|---|---|
+| `npm run lint` | Passed after M3 source corrections |
+| `npm run typecheck` | Passed |
+| `npm run test:unit` | Passed: 34 tests across 8 test files |
+| `npm run build` | Passed: Vite production build |
+| `npm run test:e2e` | Passed: 11 Playwright tests, including 3 M3 discovery/profile/axe checks |
+| `npx supabase db reset` | Passed with M2 and M3 migrations |
+| `npx supabase test db` | Passed: 61 pgTAP assertions across M2/M3 database suites |
+| Hosted migration | Passed: `20261202000000_m3_player_discovery.sql` applied to `pingpal-dev-eu` only |
+| Hosted migration parity | Passed: local and remote migration lists both include `20261201000000` and `20261202000000` |
+| Hosted public discovery | Passed: anonymous HTTP 200 with fictional existing profile and no private fields |
+| Hosted combined filter test | Passed: partial name + Tallinn + Tennis + Beginner returned one profile |
+| Hosted same-row mismatch test | Passed: Tallinn + Tennis + Advanced returned no profile |
+| Hosted profile detail | Passed: anonymous HTTP 200 with allowlisted profile/sport/contact fields only |
+| Hosted privacy | No registration email or private contact was returned; no automated hosted RLS table probes outside the public RPCs were claimed |
+
+M3 final human approval was granted on 2026-12-02. Remaining M3 release gates: hosted usability, broader security review, Lighthouse/performance, real consented usability, email-delivery/SMTP robustness and any future manual visual validation.
+
 ## M2 final human approval — 2026-12-02
 
 The developer approved M2 — Authentication and Player Profiles on 2026-12-02.

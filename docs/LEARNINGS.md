@@ -176,6 +176,23 @@ Each dated entry records the state at that time; later entries supersede earlier
 - Approval can close implementation scope while preserving separate release and operational gates.
 - A milestone status should distinguish implementation acceptance, automated evidence, and manual validation to prevent unsupported completeness claims.
 
+## 2026-12-02 — M3 player discovery implementation
+
+### Verified observations
+
+- Unicode 15.1.0 C/F mappings were generated from the official Unicode data and used in both browser search keys and PostgreSQL mapping.
+- Local migration reset and 61 pgTAP assertions across M2/M3 passed.
+- Unit tests passed 34 tests across 8 files.
+- Playwright passed 11 tests, including M3 desktop/mobile, profile and axe checks.
+- The M3 migration was applied only to `pingpal-dev-eu` in Stockholm after explicit human approval.
+- Anonymous hosted discovery and profile-detail RPC probes returned allowlisted public fields. An unmatched sport/skill pair returned no rows.
+
+### Lessons and follow-up
+
+- A server-maintained search key and a separately tested browser mapping are needed for parity; `lower()`/`ILIKE` alone is not sufficient for the approved full case-fold behavior.
+- Public discovery should use narrow RPCs with explicit output rather than direct public base-table reads.
+- Final M3 approval remains separate from Lighthouse, usability, broader security and email-delivery testing.
+
 ## Future entries
 
 For each later session, add the actual date, session identifier, evidence source, observation, lesson, and follow-up. If no new lesson is supported by evidence, record that none was identified rather than filling the record with speculation.

@@ -135,6 +135,8 @@ Use UUID primary keys and `timestamptz` UTC timestamps unless noted. Supabase `a
 
 Proposed public relations: `public_player_profiles` (display name, primary city, short bio, update date), `public_player_sports` (sport and skill), and `public_opted_in_contacts` (only phone/Instagram/Telegram values with `is_public=true`). Explicitly enumerate output columns; never use `SELECT *`. Prefer security-invoker views with RLS preserved where supported by the selected Supabase/PostgreSQL version. If that cannot be guaranteed, use a reviewed read RPC with explicit caller rules. Verify view owner, execution context, grants, and anonymous/authenticated behavior. No public view references `auth.users`.
 
+M3 implements the public read boundary through `search_public_players` and `get_public_player_profile` security-definer RPCs with fixed search paths, explicit allowlisted output and execute grants for `anon` and `authenticated`. The RPCs do not expose Auth identity, email or private profile/contact base rows. Search uses a server-maintained Unicode 15.1.0 case-fold key and the browser uses the same pinned generated mapping.
+
 ## RLS and authorization matrix
 
 Policies below are design requirements, not implemented policies. Every `allow` must have a matching negative test.

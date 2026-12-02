@@ -16,7 +16,7 @@ insert into auth.users (
 ) values
   (
     '00000000-0000-0000-0000-000000000000',
-    '10000000-0000-0000-0000-000000000001',
+    '90000000-0000-0000-0000-000000000001',
     'authenticated',
     'authenticated',
     'alice@example.test',
@@ -29,7 +29,7 @@ insert into auth.users (
   ),
   (
     '00000000-0000-0000-0000-000000000000',
-    '20000000-0000-0000-0000-000000000002',
+    '90000000-0000-0000-0000-000000000002',
     'authenticated',
     'authenticated',
     'bob@example.test',
@@ -42,7 +42,7 @@ insert into auth.users (
   ),
   (
     '00000000-0000-0000-0000-000000000000',
-    '30000000-0000-0000-0000-000000000003',
+    '90000000-0000-0000-0000-000000000003',
     'authenticated',
     'authenticated',
     'unverified@example.test',
@@ -56,7 +56,7 @@ insert into auth.users (
 
 select lives_ok(
   $$
-    select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000001', false);
+    select set_config('request.jwt.claim.sub', '90000000-0000-0000-0000-000000000001', false);
     set local role authenticated;
   $$,
   'Alice authenticated role can be configured'
@@ -78,7 +78,7 @@ select lives_ok(
 select is(
   (select count(*)::integer
    from public.player_profiles
-   where user_id = '10000000-0000-0000-0000-000000000001'),
+   where user_id = '90000000-0000-0000-0000-000000000001'),
   1,
   'owner profile is readable by the owner'
 );
@@ -86,7 +86,7 @@ select is(
 select is(
   (select count(*)::integer
    from public.profile_contacts
-   where user_id = '10000000-0000-0000-0000-000000000001'
+   where user_id = '90000000-0000-0000-0000-000000000001'
      and is_public = true),
   1,
   'public contact opt-in is stored'
@@ -100,7 +100,7 @@ select throws_ok(
       display_name_search_key,
       primary_city
     ) values (
-      '10000000-0000-0000-0000-000000000001',
+      '90000000-0000-0000-0000-000000000001',
       'Direct Insert',
       'direct insert',
       'Riga'
@@ -113,7 +113,7 @@ select throws_ok(
 
 select lives_ok(
   $$
-    select set_config('request.jwt.claim.sub', '20000000-0000-0000-0000-000000000002', false);
+    select set_config('request.jwt.claim.sub', '90000000-0000-0000-0000-000000000002', false);
   $$,
   'Bob authenticated role can be configured'
 );
@@ -121,7 +121,7 @@ select lives_ok(
 select is(
   (select count(*)::integer
    from public.player_profiles
-   where user_id = '10000000-0000-0000-0000-000000000001'),
+   where user_id = '90000000-0000-0000-0000-000000000001'),
   0,
   'Bob cannot read Alice private profile base row'
 );
@@ -140,14 +140,14 @@ reset role;
 select is(
   (select count(*)::integer
    from public.get_public_player_profiles()
-   where user_id = '10000000-0000-0000-0000-000000000001'),
+   where user_id = '90000000-0000-0000-0000-000000000001'),
   1,
   'allowlisted public profile RPC exposes a profile'
 );
 
 select is(
   (select count(*)::integer
-   from public.get_public_opted_in_contacts('10000000-0000-0000-0000-000000000001')),
+   from public.get_public_opted_in_contacts('90000000-0000-0000-0000-000000000001')),
   1,
   'public contact RPC exposes only opted-in contacts'
 );
@@ -155,7 +155,7 @@ select is(
 select is(
   (select declared_18_plus
    from public.eligibility_declarations
-   where user_id = '10000000-0000-0000-0000-000000000001'),
+   where user_id = '90000000-0000-0000-0000-000000000001'),
   true,
   'eligibility declaration is true'
 );
@@ -178,7 +178,7 @@ select throws_ok(
 
 select lives_ok(
   $$
-    select set_config('request.jwt.claim.sub', '30000000-0000-0000-0000-000000000003', false);
+    select set_config('request.jwt.claim.sub', '90000000-0000-0000-0000-000000000003', false);
     set local role authenticated;
   $$,
   'unverified test role can be configured'

@@ -16,6 +16,8 @@ M1.2 design task IDs:
 
 These are documentation task references, not implementation authorization. Application implementation tasks remain in the later M2–M5 plans.
 
+M3 player discovery was implemented and validated on 2026-12-02. Automated coverage includes Unicode 15.1.0 case folding, trim behavior, combined filters, same-row sport/skill matching, pagination, public RPC allowlists and anonymous write denial. Developer usability, Lighthouse and broader hosted security validation remain outstanding.
+
 ## Requirements-to-design-to-test traceability
 
 All case IDs are planned and link to the detailed catalogue in [REQUIREMENTS.md](./REQUIREMENTS.md).

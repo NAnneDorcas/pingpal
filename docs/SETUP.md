@@ -158,3 +158,25 @@ VITE_SUPABASE_PUBLISHABLE_KEY=<project publishable key>
 ```
 
 Never place the service-role key or database password in Vite variables or `.env.local`. `.env.local` remains ignored by Git. Restart Vite after changing its public environment values.
+
+## M3 discovery validation
+
+Local database and browser checks:
+
+```powershell
+npx supabase db reset
+npx supabase test db
+npm run lint
+npm run typecheck
+npm run test:unit
+npm run test:e2e
+npm run build
+```
+
+The hosted M3 migration is `20261202000000_m3_player_discovery.sql`. Apply it only to the explicitly approved Stockholm project with:
+
+```powershell
+npx supabase db push --remote=bmkyrrglpkvudzkcckha --yes
+```
+
+Do not apply M3 migrations to the London project or an unverified project reference.

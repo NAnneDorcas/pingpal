@@ -29,6 +29,17 @@ describe("application routes", () => {
     ).toBeInTheDocument();
   });
 
+  it("shows the player discovery page", () => {
+    const router = createMemoryRouter(appRoutes, {
+      initialEntries: ["/players"],
+    });
+    render(<RouterProvider router={router} />);
+
+    expect(
+      screen.getByRole("heading", { name: "Find a player" }),
+    ).toBeInTheDocument();
+  });
+
   it("provides a not-found page for unknown routes", () => {
     const router = createMemoryRouter(appRoutes, {
       initialEntries: ["/unplanned-route"],

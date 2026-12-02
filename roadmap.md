@@ -29,7 +29,11 @@ Initialize React, TypeScript, Vite, React Router, Tailwind, npm/package-lock, sa
 
 ### M2 — Authentication and player profiles
 
-Implement verified email/password registration, mandatory email verification, login/logout/session restoration, protected routes, owner-controlled profile creation/editing, supported city/sport/skill choices, initials avatars, private-by-default contacts and deletion-request submission. **Status: implemented and approved by the developer on 2026-12-02.** Automated local and hosted authorization checks and developer-reported manual browser validation are distinguished from outstanding email-delivery/SMTP, broader security and usability checks. M3 has not started.
+Implement verified email/password registration, mandatory email verification, login/logout/session restoration, protected routes, owner-controlled profile creation/editing, supported city/sport/skill choices, initials avatars, private-by-default contacts and deletion-request submission. **Status: implemented and approved by the developer on 2026-12-02.** Automated local and hosted authorization checks and developer-reported manual browser validation are distinguished from outstanding email-delivery/SMTP, broader security and usability checks. M3 implementation later began and was completed for final approval.
+
+### M3 — Player discovery and filtering
+
+Implement public fictional player cards and profiles, trimmed partial display-name search, Unicode 15.1.0 full case folding, multi-select city/sport/skill filters, AND/OR semantics, same-row sport/skill matching, load-more pagination, result counts and allowlisted public contact data. **Status: implemented and approved by the developer on 2026-12-02.** Outstanding performance, broader security, usability and email-delivery checks remain separate gates. M4 remains unstarted.
 
 ## Cross-milestone validation gates
 

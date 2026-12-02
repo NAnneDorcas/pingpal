@@ -6,7 +6,7 @@ The canonical product definition is [PRODUCT.md](./PRODUCT.md). This document tr
 
 All requirements, tasks, and test cases below are planned specifications. No product behavior is claimed implemented and no listed test is claimed executed.
 
-M1.2 UX and Architecture was approved by the developer on 2026-11-30. M1.3 technical-foundation implementation is authorized and in progress; no authentication, database migration, or product-feature implementation is in scope.
+M1.2 UX and Architecture was approved on 2026-11-30. M1.3 technical foundation, M2 authentication/player profiles and M3 player discovery/filtering are approved and implemented. M4 messaging/moderation remains unstarted. Completed automated tests and hosted probes are distinguished from outstanding performance, security, usability and email-delivery validation.
 
 - Functional IDs: `FR-xx`; non-functional IDs: `NFR-xx`.
 - User stories: `US-xx`.

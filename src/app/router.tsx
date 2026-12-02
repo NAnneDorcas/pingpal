@@ -9,6 +9,8 @@ import LoginPage from "../features/auth/LoginPage";
 import VerifyEmailPage from "../features/auth/VerifyEmailPage";
 import ProfilePage from "../features/profile/ProfilePage";
 import RequireAuth from "./guards/RequireAuth";
+import PlayerDiscoveryPage from "../features/discovery/pages/PlayerDiscoveryPage";
+import PublicPlayerProfilePage from "../features/discovery/pages/PublicPlayerProfilePage";
 
 export const appRoutes = [
   {
@@ -21,8 +23,12 @@ export const appRoutes = [
     children: [
       { index: true, element: <LandingPage /> },
       {
-        path: "players/*",
-        element: <ComingSoonPage feature="Player discovery" />,
+        path: "players",
+        element: <PlayerDiscoveryPage />,
+      },
+      {
+        path: "players/:userId",
+        element: <PublicPlayerProfilePage />,
       },
       { path: "register", element: <RegisterPage /> },
       { path: "login", element: <LoginPage /> },

@@ -29,7 +29,7 @@ test("landing page presents PingPal's approved scope", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("mobile navigation opens and its deferred destinations are honest", async ({
+test("mobile navigation opens and discovery is no longer deferred", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 800 });
@@ -39,7 +39,7 @@ test("mobile navigation opens and its deferred destinations are honest", async (
 
   await expect(
     page.getByRole("heading", {
-      name: "Player discovery is planned for a later milestone",
+      name: "Find a player",
     }),
   ).toBeVisible();
 });
