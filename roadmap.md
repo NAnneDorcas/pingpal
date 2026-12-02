@@ -33,12 +33,18 @@ Implement verified email/password registration, mandatory email verification, lo
 
 ### M3 — Player discovery and filtering
 
-Implement public fictional player cards and profiles, trimmed partial display-name search, Unicode 15.1.0 full case folding, multi-select city/sport/skill filters, AND/OR semantics, same-row sport/skill matching, load-more pagination, result counts and allowlisted public contact data. **Status: implemented and approved by the developer on 2026-12-02.** Outstanding performance, broader security, usability and email-delivery checks remain separate gates. M4 remains unstarted.
+Implement public fictional player cards and profiles, trimmed partial display-name search, Unicode 15.1.0 full case folding, multi-select city/sport/skill filters, AND/OR semantics, same-row sport/skill matching, load-more pagination, result counts and allowlisted public contact data. **Status: implemented and approved by the developer on 2026-12-02.** Outstanding performance, broader security, usability and email-delivery checks remain separate gates. M4 — Private Messaging and Safety was implemented and approved on 2026-12-02. M5 remains unstarted.
+
+### M4 — Private messaging and safety
+
+Implement persisted one-to-one conversations, sequence-ordered history, unread markers, Realtime updates, bidirectional blocking, exact-subject profile/message reports, and server-enforced atomic 20-per-rolling-60-second sender rate limits. **Status: implemented and approved by the developer on 2026-12-02.** Automated local checks, local independent-connection concurrency tests, hosted anonymous authorization probes and developer-reported authenticated manual checks are recorded separately. Automated authenticated hosted/Realtime checks, broader security, usability and policy gates remain pending. The M3 CI correction is locally validated and awaits a successful GitHub Actions run.
 
 ## Cross-milestone validation gates
 
 Approved targets are Lighthouse performance ≥90, Lighthouse accessibility ≥95, zero serious/critical axe-core violations, and partner discovery under five minutes during usability evaluation. Lighthouse runs must use the production build and record route, device mode, viewport, tool/browser versions, cache/throttling conditions, individual runs, and the median of three runs per core route and device mode. Usability sessions must use consenting participants aged 18+ and a fixed discovery task; record actual completion times and participant count.
 
 Planned validation also includes ESLint, TypeScript type checking, production build, Vitest, Playwright, dependency security audits, Supabase RLS tests, authentication/messaging privacy tests, and real usability testing. These are plans, not reported results. Each item is marked passed only after actual successful execution.
+
+The current production build passes but reports a 599.96 kB JavaScript chunk above Vite's 500 kB advisory threshold; optimize in M5.
 
 No milestone date, user feedback, test result, team contribution, or release status is inferred by this roadmap.

@@ -78,3 +78,71 @@ on conflict (user_id, kind) do update
 set value = excluded.value,
     is_public = excluded.is_public,
     updated_at = timezone('utc', now());
+
+-- M4 fictional conversation fixtures
+insert into public.conversations (
+  id,
+  participant_low_id,
+  participant_high_id,
+  created_by,
+  last_message_sequence,
+  created_at
+) values (
+  '20000000-0000-0000-0000-000000000001',
+  '10000000-0000-0000-0000-000000000001',
+  '10000000-0000-0000-0000-000000000002',
+  '10000000-0000-0000-0000-000000000001',
+  3,
+  timezone('utc', now())
+)
+on conflict (participant_low_id, participant_high_id) do update
+set last_message_sequence = excluded.last_message_sequence,
+    created_at = excluded.created_at;
+
+insert into public.messages (
+  id,
+  conversation_id,
+  sender_id,
+  sequence,
+  body,
+  created_at
+) values
+  (
+    '30000000-0000-0000-0000-000000000001',
+    '20000000-0000-0000-0000-000000000001',
+    '10000000-0000-0000-0000-000000000001',
+    1,
+    'Would you like to play badminton this weekend?',
+    timezone('utc', now())
+  ),
+  (
+    '30000000-0000-0000-0000-000000000002',
+    '20000000-0000-0000-0000-000000000001',
+    '10000000-0000-0000-0000-000000000002',
+    2,
+    'Yes, that sounds great.',
+    timezone('utc', now())
+  ),
+  (
+    '30000000-0000-0000-0000-000000000003',
+    '20000000-0000-0000-0000-000000000001',
+    '10000000-0000-0000-0000-000000000001',
+    3,
+    'I usually play at a relaxed beginner level.',
+    timezone('utc', now())
+  )
+on conflict (conversation_id, sequence) do update
+set body = excluded.body,
+    sender_id = excluded.sender_id,
+    created_at = excluded.created_at;
+
+insert into public.moderation_roles (
+  user_id,
+  role,
+  granted_by
+) values (
+  '10000000-0000-0000-0000-000000000001',
+  'admin',
+  '10000000-0000-0000-0000-000000000001'
+)
+on conflict (user_id, role) do nothing;

@@ -89,9 +89,11 @@ test("M3 discovery is accessible at desktop and mobile", async ({ page }) => {
   await mockDiscovery(page);
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/players");
+  await expect(page.getByRole("link", { name: "Mira Kask" })).toBeVisible();
   await expectNoSeriousOrCriticalAxe(page);
 
   await page.setViewportSize({ width: 360, height: 800 });
+  await expect(page.getByRole("link", { name: "Mira Kask" })).toBeVisible();
   await expectNoSeriousOrCriticalAxe(page);
   const dimensions = await page.evaluate(() => ({
     clientWidth: document.documentElement.clientWidth,

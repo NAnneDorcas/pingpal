@@ -160,7 +160,7 @@ Deliver React/TypeScript/Vite, React Router, Tailwind, npm lockfile, safe option
 
 Acceptance: clean-checkout setup and required checks are reproducible; shell and S-01 landing page meet approved layout/accessibility checks; app starts without Supabase credentials; results have evidence and limitations. No feature-level test is called passed before execution. Status: implemented, locally validated, and approved by the developer on 2026-11-30. See [the M1.3 session record](./sessions/2026-11-30-m1.3-technical-foundation.md) for evidence and limitations.
 
-M1.1, M1.2, and M1.3 are approved; Milestone 1 is complete. M2 — Authentication and Player Profiles was implemented and approved on 2026-12-02. M3 — Player Discovery and Filtering was implemented and approved on 2026-12-02. M4 has not started.
+M1.1, M1.2, and M1.3 are approved; Milestone 1 is complete. M2 — Authentication and Player Profiles, M3 — Player Discovery and Filtering, and M4 — Private Messaging and Safety were implemented and approved on 2026-12-02. M5 has not started.
 
 ### M2 — Authentication and profiles
 
@@ -174,9 +174,11 @@ Implement public profiles without registration email, display-name search, city/
 
 Implement verified-user one-to-one text conversations with unique participant pairs, persisted/realtime history, unread indicators, bidirectional blocking/unblocking, profile/message reports, administrator-only report access, duplicate-report handling, server-side rate limits, and abuse prevention. Gate: RLS, privacy, report-workflow, rate-limit, and messaging acceptance tests.
 
+**Status: implemented, locally/hosted-validated, and approved on 2026-12-02.** Automated local database, unit, Playwright and independent-connection concurrency results are recorded separately from hosted anonymous authorization probes and developer-reported authenticated hosted browser checks. Automated authenticated hosted/Realtime checks, broader security and usability gates remain unperformed.
+
 ### M5 — Release readiness and validation
 
-Complete end-to-end, accessibility, performance, dependency, RLS, auth/messaging privacy, real usability, privacy/legal, operations, and release-gate validation. Deployment requires separate approval.
+Complete end-to-end, accessibility, performance, dependency, RLS, auth/messaging privacy, real usability, privacy/legal, operations, and release-gate validation. Optimize the production JavaScript bundle reported at 599.96 kB against Vite's 500 kB advisory threshold. Deployment requires separate approval.
 
 ## Approved validation targets
 

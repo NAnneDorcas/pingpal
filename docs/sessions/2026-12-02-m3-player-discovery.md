@@ -47,6 +47,12 @@ The London project was not modified.
 - Hosted public profile-detail RPC: HTTP 200 with allowlisted fields only.
 - Anonymous profile save remained permission-denied.
 
+## GitHub Actions follow-up
+
+The M3 GitHub Actions run [46932361425](https://github.com/NAnneDorcas/pingpal/actions/runs/46932361425) completed its database, lint, type-check, unit-test and build steps successfully, then failed two discovery Playwright tests waiting for the fictional “Mira Kask” result/profile. The workflow did not pass Supabase environment values to its Playwright server; without configuration, the client returned `null` before RPC mocks could intercept requests. This diagnosis is supported by the run log and the workflow, client and test code.
+
+The correction now sets a deterministic fake `.invalid` Supabase URL and test-only publishable key in Playwright’s Vite web-server environment, mocks the login rejection, and waits for populated fictional discovery results before desktop/mobile accessibility scans. Local `npm run test:e2e` passed 14/14 tests with this configuration. No new GitHub-hosted run was triggered; run 46932361425 remains a historical failure until a future authorized push triggers CI.
+
 ## Not run or pending
 
 - Hosted full usability testing and Lighthouse/performance runs.

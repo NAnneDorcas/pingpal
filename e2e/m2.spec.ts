@@ -29,15 +29,27 @@ test("registration form exposes validation and 18+ declaration", async ({ page }
   await expectNoSeriousOrCriticalAxeViolations(page);
 });
 
-test("login page handles configured hosted authentication safely", async ({ page }) => {
+test("login page handles a mocked authentication rejection safely", async ({ page }) => {
+  let authRequestCount = 0;
+  await page.route("**/auth/v1/token**", async (route) => {
+    authRequestCount += 1;
+    await route.fulfill({
+      status: 400,
+      contentType: "application/json",
+      body: JSON.stringify({
+        code: "invalid_credentials",
+        msg: "Invalid login credentials",
+      }),
+    });
+  });
+
   await page.goto("/login");
 
   await page.getByLabel("Email").fill("fictional@example.test");
   await page.getByLabel("Password").fill("123456789012");
   await page.getByRole("button", { name: "Log in" }).click();
-  await expect(
-    page.getByText(/Email or password was not accepted|Supabase is not configured/i),
-  ).toBeVisible();
+  await expect(page.getByRole("alert")).toHaveText("Email or password was not accepted.");
+  expect(authRequestCount).toBe(1);
   await expectNoSeriousOrCriticalAxeViolations(page);
 });
 

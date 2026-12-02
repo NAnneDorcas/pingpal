@@ -176,6 +176,29 @@ Each dated entry records the state at that time; later entries supersede earlier
 - Approval can close implementation scope while preserving separate release and operational gates.
 - A milestone status should distinguish implementation acceptance, automated evidence, and manual validation to prevent unsupported completeness claims.
 
+## 2026-12-02 — M4 private messaging implementation
+
+### Verified observations
+
+- M4 migration creation and database reset passed locally.
+- The complete M2/M3/M4 pgTAP suite passed 113 assertions after the rolling-window corrective migration.
+- Unit tests passed 42 tests and Playwright passed 14 tests.
+- Migration `20261203000000_m4_messaging_safety.sql` was applied only to `pingpal-dev-eu` in Stockholm.
+- Corrective migration `20261203000001_m4_rolling_rate_limit.sql` was applied only to that same approved project after separate approval. It replaces the fixed UTC-minute rule with a sender-wide rolling 60-second window.
+- Hosted anonymous inbox, send and moderator-list RPC probes returned HTTP 401/`42501`, confirming anonymous execute denial.
+- The pgTAP suite passed 113 assertions. A separate local concurrency harness used independent `psql` sessions and passed concurrent pair creation (12 backends), sender-wide rate enforcement across conversations (30 sends; exactly 20 accepted), sequencing (18 sends; 1..18), exact/near rolling expiry, previous-minute boundary, and a send/block advisory-lock race.
+- The developer reported successful authenticated hosted browser checks with three fictional accounts for conversation creation/messaging, Realtime delivery/reconnection, ordering/unread/read markers, unrelated-account isolation, blocking/history, reports/deduplication, moderator review/resolution and ordinary-user moderator denial. These are manual reports, not automated test results.
+- GitHub Actions run 46932361425 failed two discovery tests because its Playwright server lacked Supabase environment values, leaving the client uninitialized before RPC mocks. Playwright now supplies a fixed non-secret mock URL/key, mocks Auth, and waits for populated discovery data before accessibility scans. Local E2E passed all 14 tests; a GitHub-hosted rerun was not triggered.
+
+### Lessons and follow-up
+
+- Conversation pair and send/block operations must share one canonical advisory lock and approved lock order.
+- Message ordering and unread state should rely on sequence, never timestamps.
+- Direct table grants and direct writes must remain denied while narrow RPCs enforce eligibility, membership, blocks and rate limits.
+- A fixed UTC-minute bucket does not satisfy a rolling rate-limit requirement. Use timestamped sender events with sender-wide serialization, then prove serialization with independent connections and an observed lock wait.
+- Keep developer-reported hosted observations, anonymous API probes, local automated tests and unperformed hosted automation in distinct evidence categories.
+- CI mocks of backend RPCs still require the application client to initialize; deterministic test-only configuration fixes local/CI reproducibility without `.env.local` or hosted credentials. The GitHub-hosted correction remains unverified until a future run.
+
 ## 2026-12-02 — M3 player discovery implementation
 
 ### Verified observations
@@ -192,6 +215,21 @@ Each dated entry records the state at that time; later entries supersede earlier
 - A server-maintained search key and a separately tested browser mapping are needed for parity; `lower()`/`ILIKE` alone is not sufficient for the approved full case-fold behavior.
 - Public discovery should use narrow RPCs with explicit output rather than direct public base-table reads.
 - Final M3 approval remains separate from Lighthouse, usability, broader security and email-delivery testing.
+
+## 2026-12-02 — M4 final approval
+
+### Verified observations
+
+- The developer granted final human approval to M4 — Private Messaging and Safety on 2026-12-02.
+- Approval preserves the evidence categories: automated local suites, hosted anonymous authorization probes, developer-reported authenticated manual checks, and unperformed hosted/security/performance/usability/email checks.
+- The M3 Actions configuration correction is implemented and locally validated by the 14-test Playwright run, including populated discovery accessibility checks. A successful GitHub-hosted run remains pending.
+- The production build passed with a 599.96 kB JavaScript chunk above Vite's 500 kB advisory threshold; record code-splitting/bundle optimization for M5.
+
+### Follow-up
+
+- Do not infer GitHub Actions success until a new authorized push triggers and passes the workflow.
+- Treat the chunk warning as a performance optimization task, not a build failure.
+- M5 remains unstarted; no commit, push or deployment was authorized.
 
 ## Future entries
 

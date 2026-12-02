@@ -20,6 +20,7 @@
     "supabase:stop": "supabase stop",
     "supabase:reset": "supabase db reset",
     "supabase:test": "supabase test db",
+    "supabase:test:concurrency": "node scripts/test-db-concurrency.mjs",
     "supabase:gen-types": "supabase gen types typescript --local --schema public > src/lib/supabase/database.types.ts"
   },
   "dependencies": {

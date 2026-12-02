@@ -180,3 +180,16 @@ npx supabase db push --remote=bmkyrrglpkvudzkcckha --yes
 ```
 
 Do not apply M3 migrations to the London project or an unverified project reference.
+
+## M4 messaging migration
+
+M4 migration `20261203000000_m4_messaging_safety.sql` was applied only after separate hosted approval to `pingpal-dev-eu` in Stockholm.
+
+The local database stack for M4 uses:
+
+```powershell
+npx supabase db reset
+npx supabase test db
+```
+
+Authenticated Realtime and hosted test accounts require the existing Stockholm project and separate manual/fictional test validation. Do not place private credentials or service-role keys in `.env.local` or source control.

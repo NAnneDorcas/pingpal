@@ -16,16 +16,14 @@ describe("application routes", () => {
     ).toBeInTheDocument();
   });
 
-  it("labels deferred feature routes as unavailable", () => {
+  it("protects the messaging inbox route", async () => {
     const router = createMemoryRouter(appRoutes, {
       initialEntries: ["/inbox"],
     });
     render(<RouterProvider router={router} />);
 
     expect(
-      screen.getByRole("heading", {
-        name: "Private messaging is planned for a later milestone",
-      }),
+      await screen.findByRole("heading", { name: "Log in to PingPal" }),
     ).toBeInTheDocument();
   });
 

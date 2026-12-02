@@ -1,14 +1,26 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import Avatar from "../../../components/Avatar";
 import { getPublicPlayerProfile } from "../api/discovery";
 import type { PublicPlayerProfile } from "../types";
+import { useAuth } from "../../auth/authContext";
+import {
+  createOrGetConversation,
+  isMessagingBlocked,
+  removeOwnBlock,
+  setBlock,
+} from "../../messaging/api/messaging";
+import ReportDialog from "../../messaging/components/ReportDialog";
+import { submitProfileReport } from "../../messaging/api/safety";
 
 export default function PublicPlayerProfilePage() {
   const { userId } = useParams();
+  const navigate = useNavigate();
+  const { session } = useAuth();
   const [profile, setProfile] = useState<PublicPlayerProfile | null>(null);
   const [loading, setLoading] = useState(Boolean(userId));
   const [error, setError] = useState(userId ? "" : "Profile unavailable.");
+  const [blocked, setBlocked] = useState(false);
 
   useEffect(() => {
     if (!userId) {
@@ -34,6 +46,58 @@ export default function PublicPlayerProfilePage() {
       active = false;
     };
   }, [userId]);
+
+  useEffect(() => {
+    if (!session || !profile) return;
+    let active = true;
+    void isMessagingBlocked(profile.user_id)
+      .then((result) => {
+        if (active) setBlocked(result);
+      })
+      .catch(() => {
+        if (active) setBlocked(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [profile, session]);
+
+  async function startConversation() {
+    if (!session) {
+      navigate("/login");
+      return;
+    }
+    if (!profile) return;
+    try {
+      const conversationId = await createOrGetConversation(profile.user_id);
+      navigate(`/inbox/${conversationId}`);
+    } catch (reason) {
+      setError(
+        reason instanceof Error
+          ? "A private conversation could not be started."
+          : "A private conversation could not be started.",
+      );
+    }
+  }
+
+  async function toggleBlock() {
+    if (!profile) return;
+    try {
+      if (blocked) {
+        await removeOwnBlock(profile.user_id);
+        setBlocked(false);
+      } else {
+        await setBlock(profile.user_id);
+        setBlocked(true);
+      }
+    } catch (reason) {
+      setError(
+        reason instanceof Error
+          ? "The block state could not be changed."
+          : "The block state could not be changed.",
+      );
+    }
+  }
 
   if (loading) {
     return <p role="status">Loading player profile...</p>;
@@ -120,6 +184,36 @@ export default function PublicPlayerProfilePage() {
           <p className="mt-2 text-muted-ink">Contact hidden by default.</p>
         )}
       </section>
+
+      <div className="mt-6 flex flex-wrap gap-3">
+        <button
+          className="button-primary"
+          onClick={() => void startConversation()}
+          type="button"
+        >
+          Message
+        </button>
+        {session && (
+          <button
+            className="button-secondary"
+            onClick={() => void toggleBlock()}
+            type="button"
+          >
+            {blocked ? "Unblock" : "Block"}
+          </button>
+        )}
+      </div>
+
+      {session && (
+        <div className="mt-4">
+          <ReportDialog
+            subjectLabel="this player"
+            onSubmit={async (details) => {
+              await submitProfileReport(profile.user_id, details);
+            }}
+          />
+        </div>
+      )}
     </article>
   );
 }

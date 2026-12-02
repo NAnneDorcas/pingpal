@@ -23,3 +23,5 @@ See the [initial M1.1 implementation record](./2026-11-30-m1.1-documentation-gov
 M2 implementation and hosted validation are recorded in [2026-12-01-m2-auth-profiles.md](./2026-12-01-m2-auth-profiles.md) and final human approval in [2026-12-02-m2-final-approval.md](./2026-12-02-m2-final-approval.md).
 M3 implementation and hosted validation are recorded in [2026-12-02-m3-player-discovery.md](./2026-12-02-m3-player-discovery.md).
 M3 final human approval is recorded in [2026-12-02-m3-final-approval.md](./2026-12-02-m3-final-approval.md).
+M4 implementation and hosted validation are recorded in [2026-12-02-m4-private-messaging-safety.md](./2026-12-02-m4-private-messaging-safety.md).
+M4 final human approval is recorded in [2026-12-02-m4-final-approval.md](./2026-12-02-m4-final-approval.md).

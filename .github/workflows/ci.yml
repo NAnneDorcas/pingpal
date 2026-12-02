@@ -43,6 +43,9 @@ jobs:
       - name: Database migrations and RLS tests
         run: npm run supabase:test
 
+      - name: Independent-connection database concurrency tests
+        run: npm run supabase:test:concurrency
+
       - name: Lint
         run: npm run lint
 

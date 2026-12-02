@@ -156,7 +156,7 @@ No Supabase project, credentials, database/RLS tests, authentication/profile/dis
 | `npm run lint` | Passed after M3 source corrections |
 | `npm run typecheck` | Passed |
 | `npm run test:unit` | Passed: 34 tests across 8 test files |
-| `npm run build` | Passed: Vite production build |
+| `npm run build` | Passed: Vite production build; emitted a 599.96 kB JavaScript chunk warning above the 500 kB advisory threshold; track bundle optimization for M5 |
 | `npm run test:e2e` | Passed: 11 Playwright tests, including 3 M3 discovery/profile/axe checks |
 | `npx supabase db reset` | Passed with M2 and M3 migrations |
 | `npx supabase test db` | Passed: 61 pgTAP assertions across M2/M3 database suites |
@@ -169,6 +169,76 @@ No Supabase project, credentials, database/RLS tests, authentication/profile/dis
 | Hosted privacy | No registration email or private contact was returned; no automated hosted RLS table probes outside the public RPCs were claimed |
 
 M3 final human approval was granted on 2026-12-02. Remaining M3 release gates: hosted usability, broader security review, Lighthouse/performance, real consented usability, email-delivery/SMTP robustness and any future manual visual validation.
+
+### M3 GitHub Actions failure and correction status
+
+GitHub Actions run [46932361425](https://github.com/NAnneDorcas/pingpal/actions/runs/46932361425), for commit `9cebe11019db35fb80c95893c9df37a90ec84b26`, completed with 9 Playwright tests passed and 2 M3 discovery tests failed. Both failures timed out waiting for the fictional “Mira Kask” result/profile. Earlier workflow stages (database reset/tests, lint, type-check, unit tests and production build) succeeded.
+
+The workflow started local Supabase but did not pass `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to the Vite server used by Playwright. `getSupabaseClient()` returns `null` when those variables are absent, so the discovery API throws before the browser reaches the RPC requests intercepted by the E2E mocks. This diagnosis is based on the Actions job log, workflow configuration, client implementation and E2E mock setup.
+
+Correction: Playwright now supplies a fixed, non-secret `.invalid` Supabase URL and test-only `sb_publishable_...` key to its Vite server, independent of `.env.local` and hosted credentials. The login E2E test stubs the Auth rejection; discovery RPC mocks supply fictional data. Populated discovery content is awaited before desktop/mobile axe scans. Local `npm run test:e2e` passed all 14 tests, including populated discovery accessibility checks. The workflow also now runs the independent-connection database suite.
+
+The historical Actions run remains failed. A new GitHub-hosted run has not been triggered; verifying the workflow change on GitHub requires a future authorized push. Local Playwright and database checks passed with the same checked-in configuration and scripts.
+
+## M4 implementation evidence — 2026-12-02
+
+| Command/check | Outcome |
+|---|---|
+| `npm run lint` | Passed |
+| `npm run typecheck` | Passed |
+| `npm run test:unit` | Passed: 42 tests across 10 test files |
+| `npm run build` | Passed: Vite production build |
+| `npm run test:e2e` | Passed: 14 Playwright tests across M2/M3/M4 |
+| `npx supabase db reset` | Passed with M2, M3 and M4 migrations |
+| `npx supabase test db` | Passed: 113 pgTAP assertions across M2/M3/M4 suites, including the rolling-window correction |
+| `npm run supabase:test:concurrency` | Passed against the isolated local database using independent `psql` backends; scenarios and measured outcomes below |
+| Hosted M4 migration | Passed: `20261203000000_m4_messaging_safety.sql` applied only to `pingpal-dev-eu` |
+| Hosted rolling corrective migration | Passed: `20261203000001_m4_rolling_rate_limit.sql` applied only to `pingpal-dev-eu` |
+| Hosted migration parity | Passed: local and remote migration lists include M2/M3/M4 migrations |
+| Hosted anonymous inbox probe | Passed: HTTP 401 / `42501` permission denied |
+| Hosted anonymous send probe | Passed: HTTP 401 / `42501` permission denied |
+| Hosted anonymous moderator-list probe | Passed: HTTP 401 / `42501` permission denied |
+
+### Independent-connection database concurrency results
+
+The test harness launches separate `psql` processes inside the local `supabase_db_pingpal` container and asserts distinct PostgreSQL backend PIDs for concurrent operation batches.
+
+- Conversation creation: 12 concurrent connections returned one canonical conversation ID and left exactly one pair row.
+- Sender-wide rate limit: 30 concurrent sends from one sender across two conversations yielded exactly 20 accepted messages/events and 10 explicit rate-limit rejections; rejected sends created no rows.
+- Message sequencing: 18 concurrent sends received and persisted the contiguous sequence `1..18`.
+- Rolling-window expiry: 20 events exactly 60 seconds old and 1 microsecond beyond expiry were cleaned and allowed a send; events 1 microsecond inside the window were retained and rejected the send.
+- UTC-minute boundary: 20 events at the previous UTC minute's final microsecond remained in the rolling window and caused rejection.
+- Send/block race: an independent send connection was observed waiting on the pair advisory lock while a block transaction held it; after block commit, the send was rejected and no message was inserted.
+
+## M4 targeted developer-reported hosted validation — 2026-12-02
+
+The developer reported successful browser validation using three fictional accounts:
+
+- Private conversation creation and two-party messaging.
+- Realtime delivery and reconnection.
+- Sequence-ordered messages, unread counts and monotonic read markers.
+- An unrelated third account could not read, send to or subscribe to the conversation.
+- Bilateral blocking, unblocking and existing history behavior.
+- Profile and message report submission.
+- Duplicate unresolved profile/message report prevention.
+- Moderator review and resolution.
+- Ordinary accounts denied moderator access.
+
+These are actual developer-reported manual observations, not automated Playwright or hosted database test execution. The developer did not provide private passwords or credentials.
+
+Remaining M4 gates:
+- Automated authenticated hosted flows and automated hosted Realtime delivery/reconnection tests.
+- Comprehensive security review/penetration testing, Lighthouse/performance and real-user usability validation.
+
+The developer-reported manual participant-isolation, Realtime, block/report and moderator checks above are successful reports, but are not independent or automated evidence. The hosted anonymous HTTP probes do not substitute for those authenticated checks.
+
+## M4 final human approval — 2026-12-02
+
+The developer approved M4 — Private Messaging and Safety on 2026-12-02. Approval accepts the milestone and the evidence recorded here; it does not convert developer-reported hosted browser observations into automated results or mark unperformed hosted authenticated/Realtime, broader security, performance, usability, SMTP, moderation-operations, retention/deletion or legal checks as passed.
+
+The M3 GitHub Actions correction is implemented and locally validated: the Playwright server gets deterministic fake Supabase public configuration, auth is mocked, and discovery axe tests wait for populated fictional results. Local Playwright passed 14/14. A successful GitHub-hosted run remains pending; no push was performed.
+
+The production build passes but warns that the JavaScript chunk is 599.96 kB, above Vite's 500 kB advisory threshold. Preserve bundle/code-splitting optimization as an M5 performance task.
 
 ## M2 final human approval — 2026-12-02
 

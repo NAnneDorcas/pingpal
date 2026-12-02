@@ -18,6 +18,8 @@ These are documentation task references, not implementation authorization. Appli
 
 M3 player discovery was implemented and validated on 2026-12-02. Automated coverage includes Unicode 15.1.0 case folding, trim behavior, combined filters, same-row sport/skill matching, pagination, public RPC allowlists and anonymous write denial. Developer usability, Lighthouse and broader hosted security validation remain outstanding.
 
+M4 private messaging and safety was implemented and validated locally on 2026-12-02. Automated database coverage includes 113 M2/M3/M4 pgTAP assertions plus the independent-connection suite in `scripts/test-db-concurrency.mjs`. The latter concurrently tests conversation creation, the sender-wide rolling limit across conversations, message sequence allocation, send/block serialization, and exact/near-boundary event expiry. The developer reported successful authenticated hosted browser checks listed in VALIDATION.md; automated hosted authenticated and Realtime checks remain unperformed.
+
 ## Requirements-to-design-to-test traceability
 
 All case IDs are planned and link to the detailed catalogue in [REQUIREMENTS.md](./REQUIREMENTS.md).
@@ -72,7 +74,7 @@ Run against an approved local/test Supabase/PostgreSQL environment with syntheti
 5. Public views preserve intended RLS and never include private email or auth columns.
 6. Conversation creation rejects self, returns one canonical existing conversation, and creates exactly two distinct user IDs under concurrent calls.
 7. Race `send_message` against block/unblock for the same canonical pair using separate transactions. Verify that pair advisory locks serialize operations: a send may commit before a subsequently committed block, but any send ordered after that block rechecks and fails. Existing authorized history remains readable.
-8. Run parallel sends by one user across one and multiple conversations with a test-only rate threshold. Verify atomic per-sender fixed-window updates, accepted count never exceeds threshold, rejected sends create no message, direct table writes fail, and rollback removes any reserved count/sequence.
+8. Run parallel sends by one user across one and multiple conversations with a test-only rate threshold. Verify atomic per-sender rolling-window updates, accepted count never exceeds threshold, rejected sends create no message, direct table writes fail, and rollback removes any reserved event/sequence.
 9. Message insert through direct table access fails; the authorized RPC enforces participant, sender, verification, eligibility, bilateral block, body length/content, sequence allocation, and configured rate checks in one transaction.
 10. Read state is visible and mutable only for the corresponding conversation participant; direct updates fail.
 11. Realtime events are denied to anonymous/nonparticipants and delivered to the two authorized participants.
