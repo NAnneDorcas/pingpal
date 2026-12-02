@@ -31,6 +31,18 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: Install Supabase CLI
+        run: npm exec supabase -- --version
+
+      - name: Start local Supabase
+        run: npm run supabase:start
+
+      - name: Reset fictional local database
+        run: npm run supabase:reset
+
+      - name: Database migrations and RLS tests
+        run: npm run supabase:test
+
       - name: Lint
         run: npm run lint
 

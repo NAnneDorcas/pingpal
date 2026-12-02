@@ -1,0 +1,1 @@
+-- M2 local-development seed intentionally contains no real identities or credentials.

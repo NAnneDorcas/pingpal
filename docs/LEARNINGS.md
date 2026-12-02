@@ -126,6 +126,42 @@ Each dated entry records the state at that time; later entries supersede earlier
 - Passing only the explicitly approved environment values to configuration code reduces the impact of future accidental `VITE_` variables.
 - M1.3 was approved on 2026-11-30, completing Milestone 1. Hosted CI, Lighthouse, security/RLS, usability, and other unperformed checks remain unrun; milestone approval does not satisfy those release gates. Do not start M2 or commit, push, or deploy without separate authorization.
 
+## 2026-12-01 — M2 implementation and Docker engine recovery
+
+### Verified observations
+
+- Docker Desktop was restarted, WSL's `docker-desktop` distribution remained running, and both Docker named pipes existed. Docker Desktop and the Linux engine were not fully initialized: `_ping` continued to return HTTP 500 and the init control API did not respond.
+- Supabase CLI 3.5.0 was pinned, local configuration was initialized, migrations and database tests were prepared, and Supabase startup was attempted repeatedly. No migration, RLS policy, or database test was executed successfully.
+- React/TypeScript UI, auth, profile, migration, and test changes were implemented and passed lint, type-check, unit, production-build, and Playwright validation.
+- The initials implementation uses `Intl.Segmenter` grapheme boundaries when available and a code-point fallback, applies NFC normalization, trims/collapses token whitespace, preserves scripts, and uses a generic fallback. It is exposed through one reusable avatar component for future profile/discovery/messaging surfaces.
+
+## 2026-12-02 — Hosted Stockholm M2 validation
+
+### Verified observations
+
+- Supabase CLI identified `pingpal-dev-eu` (`bmkyrrglpkvudzkcckha`) as active and healthy in `eu-north-1`.
+- The London `pingpal-dev` project was not modified or linked.
+- Migration `20261201000000_m2_auth_profiles.sql` was applied to the Stockholm project.
+- The public `get_public_player_profiles` RPC returned HTTP 200 and `[]` anonymously.
+- Anonymous `save_player_profile` returned HTTP 401 with permission denial `42501`.
+- The publishable key was verified by the authenticated CLI API-key list and accepted by hosted registration.
+- Developer-controlled browser validation confirmed fictional registration/email-verification, login/logout/session restoration, profile creation/editing, contact privacy/ownership and deletion-request submission.
+- The developer reported a minor save-feedback limitation: profile save success was not immediately clear enough.
+
+### Follow-up
+
+- Keep private credentials outside source control and chat.
+- Update save feedback immediately and set the local update timestamp after a successful RPC response.
+- Retain hosted Auth/SMTP configuration, real email delivery and usability conclusions as operational evidence rather than inferred application success.
+- The hosted region choice was resolved to Stockholm (`eu-north-1`) for the future hosted development project. No hosted project or credentials were configured.
+
+### Lessons and follow-up
+
+- Docker UI/process availability does not prove that the Linux engine API is healthy. `/ping`, container inspection, and Supabase status must be verified before database work is reported as started.
+- Keep migration and RLS test results separate from application/unit/E2E results; prepared SQL tests are not evidence of database execution.
+- Retry database startup only after Docker's init control API and `_ping` respond successfully. Do not interpret this infrastructure failure as a migration defect.
+- On Windows/x86-64, Docker and the Supabase CLI must be used with amd64 Linux image variants. A zero-byte entrypoint in `storage-api:v1.103.0` and broken pg-meta/Studio entrypoints were reproducible image defects in this environment. The database-only stack became usable after disabling Storage/Vector/Analytics and excluding optional broken UI/meta/edge services; this does not establish those services' compatibility.
+
 ## Future entries
 
 For each later session, add the actual date, session identifier, evidence source, observation, lesson, and follow-up. If no new lesson is supported by evidence, record that none was identified rather than filling the record with speculation.

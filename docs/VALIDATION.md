@@ -125,6 +125,30 @@ The CI workflow now selects `ubuntu-24.04` instead of the rolling `ubuntu-latest
 
 No Supabase project, credentials, database/RLS tests, authentication/profile/discovery/messaging/moderation tests, Lighthouse run, dedicated dependency-security review, or usability study was performed. These results validate only the M1.3 technical foundation and do not establish product, backend-security, or release readiness.
 
+## M2 implementation evidence — 2026-12-01
+
+| Command/check | Outcome |
+|---|---|
+| `npm ci` | Passed: 261 packages installed; zero npm vulnerabilities reported |
+| `npm run lint` | Passed |
+| `npm run typecheck` | Passed |
+| `npm run test:unit` | Passed: 6 test files, 24 tests |
+| `npm run build` | Passed |
+| `npm run test:e2e` | Passed: 8 Playwright tests |
+| `git diff --check` | Passed |
+| `npx supabase --version` | Passed: CLI 3.5.0 |
+| Docker Desktop/Linux engine verification | Passed for database-only startup after disabling broken optional services. Host and Docker engine are `linux/amd64`/`x86_64`; no `DOCKER_DEFAULT_PLATFORM` was initially set. `storage-api:v1.103.0` was found to contain a zero-byte `/usr/local/bin/docker-entrypoint.sh`; pg-meta and Studio also reproduced `exec format error` in this environment |
+| `npx supabase db reset` | Passed: migration `20261201000000_m2_auth_profiles.sql` applied to PostgreSQL 17.12 |
+| `npx supabase test db` | Passed: 2 SQL test files, 38 assertions |
+| Direct PostgreSQL verification | Passed: `postgresql://postgres:postgres@127.0.0.1:54322/postgres`; database container was healthy and reported PostgreSQL 17.12 |
+| Stockholm project identity | Passed: `pingpal-dev-eu` / `bmkyrrglpkvudzkcckha` / `eu-north-1`; London project was not linked or modified |
+| Hosted migration | Passed: `20261201000000_m2_auth_profiles.sql` applied and listed locally/remotely |
+| Hosted publishable-key verification | Passed: CLI API-key list identified the configured key as publishable for the Stockholm project |
+| Hosted public profile RPC | Passed: anonymous HTTP 200, empty list with no profile fixtures |
+| Hosted anonymous profile-write denial | Passed: HTTP 401 / `42501` permission denied |
+| Hosted manual browser account/profile checks | Passed as developer-reported manual validation: fictional registration/email verification, login/logout/session restoration, profile creation/editing, contact visibility/profile ownership and deletion-request submission |
+| Hosted limitation | Email SMTP/delivery robustness and fully automated hosted E2E evidence remain pending controlled email-provider setup; the manual test used an existing fictional verified account |
+
 ## Release-gate dependencies
 
 Before real users: select age-assurance method if stronger than self-declaration; approve rate thresholds/abuse operations; report categories, moderator authorization and operational workflow; account/message/report retention and deletion; applicable legal/privacy obligations; and an EU hosting region. Record these as decisions before configuring services or claiming release readiness.

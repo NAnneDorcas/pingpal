@@ -39,4 +39,17 @@ describe("application routes", () => {
       screen.getByRole("heading", { name: "We could not find that page." }),
     ).toBeInTheDocument();
   });
+
+  it("shows the registration form instead of a deferred registration page", () => {
+    const router = createMemoryRouter(appRoutes, {
+      initialEntries: ["/register"],
+    });
+    render(<RouterProvider router={router} />);
+
+    expect(
+      screen.getByRole("heading", {
+        name: "Create your PingPal account",
+      }),
+    ).toBeInTheDocument();
+  });
 });

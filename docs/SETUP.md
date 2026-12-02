@@ -88,3 +88,73 @@ The GitHub Actions workflow uses `ubuntu-24.04` rather than the rolling `ubuntu-
 - The Supabase client factory is lazy and does not issue requests. No authentication or database behavior is implemented.
 
 If a later approved milestone adds a real Supabase environment, review the project region, privacy/retention gates, and authorization architecture before configuring it.
+
+## M2 local Supabase setup
+
+M2 adds a pinned Supabase CLI development dependency and local PostgreSQL test configuration.
+
+- Docker Desktop/Linux engine is required for local migrations and RLS tests.
+- Node.js `24.15.0`, npm `11.13.0`, Docker Desktop, and the Docker Linux engine must be available.
+- `npm run supabase:start` starts the local stack.
+- `npm run supabase:reset` applies migrations and fictional seed data.
+- `npm run supabase:test` runs database tests.
+- `npm run supabase:stop` stops the local stack.
+- `npm run supabase:gen-types` generates public-schema database types after the local stack is healthy.
+
+The local Auth configuration requires email confirmations and 12-character passwords. The browser uses only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
+
+No hosted Supabase project is created in M2 local setup. The selected hosted-development region is `eu-north-1` (Stockholm), but hosted configuration and credentials require the separate manual setup gate.
+
+## M2 local Storage and Vector workaround
+
+The local Docker environment may not start every Supabase service on this Windows/x86-64 host:
+
+- Supabase CLI `3.5.0` is compatible with the amd64 Linux stack.
+- The Docker server and host are amd64/x86-64.
+- `storage.enabled` is disabled locally because `storage-api:v1.103.0` contained a zero-byte `/usr/local/bin/docker-entrypoint.sh` in the tested environment.
+- `storage.vector.enabled` and `analytics.enabled` are disabled locally.
+- Studio, pg-meta, Realtime and optional Edge/Email services may also be excluded when using the database-only validation stack.
+
+This workaround does not change application dependencies or delete Docker volumes/images. It does not validate Storage, Vector, hosted billing, or optional service behavior. M2 has no image upload or image storage requirement, so disabling local Storage is compatible with scope.
+
+For local database and RLS validation:
+
+```powershell
+npx supabase start -x postgres-meta,studio,edge-runtime,storage-api,imgproxy,vector,logflare,mailpit,realtime,supavisor,kong,gotrue,postgrest
+npx supabase db reset
+npx supabase test db
+npx supabase stop --no-backup
+```
+
+The database-only stack is not a complete Supabase local application environment. Auth UI E2E tests remain mocked or browser-safe until a healthy Auth/PostgREST stack is available.
+
+## M2 hosted `pingpal-dev` project setup
+
+Create the project manually in the Supabase dashboard:
+
+1. Sign in to the Supabase account that will own the `pingpal-dev` development project.
+2. Create a project named exactly `pingpal-dev`.
+3. Select the exact **North EU — Stockholm (`eu-north-1`)** region.
+4. Confirm the project Free-plan availability and that the project is not paused or inactive.
+5. Use a separate development database password. Do not send the database password or service-role key through chat.
+6. Record the project reference for identity confirmation before linking or pushing migrations.
+7. In **Authentication → Providers → Email**, enable email/password and enable confirmed email/signup verification.
+8. Set the local site URL and redirect URLs:
+   - `http://127.0.0.1:5173/**`
+   - `http://localhost:5173/**`
+9. Configure local/hosted callback behavior for `http://127.0.0.1:5173/verify-email`.
+10. Use fictional test accounts for validation.
+11. Do not enable Storage, external OAuth providers, edge functions, or service-role browser configuration for M2.
+
+After project creation, confirm the project name, exact region, project reference and publishable environment values. Do not paste a database password or service-role key into chat or a repository file.
+
+## Stockholm hosted environment configured
+
+The linked project is `pingpal-dev-eu` (`bmkyrrglpkvudzkcckha`) in `eu-north-1` Stockholm. The browser environment is stored in ignored `.env.local`:
+
+```text
+VITE_SUPABASE_URL=https://bmkyrrglpkvudzkcckha.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=<project publishable key>
+```
+
+Never place the service-role key or database password in Vite variables or `.env.local`. `.env.local` remains ignored by Git. Restart Vite after changing its public environment values.
