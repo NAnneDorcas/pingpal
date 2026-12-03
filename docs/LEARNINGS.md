@@ -231,6 +231,50 @@ Each dated entry records the state at that time; later entries supersede earlier
 - Treat the chunk warning as a performance optimization task, not a build failure.
 - M5 remains unstarted; no commit, push or deployment was authorized.
 
+## 2026-12-02 — M5 controlled-demonstration preparation
+
+### Verified observations
+
+- The developer approved a controlled academic demonstration rather than unrestricted public production, preferred Vercel Hobby, retained Stockholm Supabase, and conditioned a separate fictional-only demo project on verified free-project capacity and separate approval.
+- Route-level lazy loading and an accessible page-loading status reduced the largest production JavaScript chunk from 599.96 kB (177.73 kB gzip) to 544.82 kB (159.43 kB gzip). The Vite 500 kB advisory remains, so this is a measured partial improvement rather than complete optimization.
+- The new Vercel routing/header file parses as JSON and contains the intended SPA fallback, security headers, and noindex route rules. No Vercel deployment exists, so platform behavior is not yet verified.
+- Local M5 regression passed: 42 unit tests, 14 Playwright tests, 113 pgTAP assertions, the independent-connection concurrency suite, lint, type-check, production build, and `npm audit` with zero vulnerabilities.
+- GitHub Actions run 46963588322 subsequently passed all CI steps, including the M3 populated-discovery tests. It predates the uncommitted M5 modifications.
+- One exploratory Lighthouse mobile landing performance-only run scored 96. This is not the approved 3-run, four-category, route/device median validation; full Lighthouse measurements remain pending.
+- A local privilege inspection found a database execute-grant concern for internal definer functions. No correction was applied; security changes need renewed approval before migration work.
+- The organization billing plan was not available from the Supabase CLI. The Stockholm and London projects were listed active; the demo project was not created and London was not modified.
+- Draft policy options and facilitator/anonymous evidence materials were prepared. No participant recruitment, session, feedback, email-provider setup, or real-user study result is claimed.
+
+### Lessons and follow-up
+
+- Reducing an entry chunk is not enough to claim the product meets a performance target; preserve the advisory warning and use route/device Lighthouse medians plus production-host observations.
+- SPA fallback and crawler directives should be tested on the actual platform. `noindex` is not authorization and cannot replace server-side access controls.
+- Static mocks support deterministic browser regression without `.env.local`, but they do not prove hosted authenticated behavior.
+- Keep third-party project capacity, SMTP/domain setup, security fixes, user studies, policy approval, and deployment as explicit human gates. Do not infer consent, legal policy, paid-plan availability, or production readiness.
+
+## 2026-12-02 — M5 final local validation
+
+### Verified observations
+
+- The final source checks passed: lint, TypeScript, 43 unit tests, and all 14 Playwright tests. The first final attempt exposed a malformed nested test and an overly specific focus assertion; correcting test structure and asserting keyboard movement into the opened mobile menu restored a clean run.
+- The final production build's largest JavaScript chunk is 545.83 kB (159.67 kB gzip), 54.13 kB smaller than the M4 baseline; Vite's 500 kB advisory remains.
+- Three independent Lighthouse 13.6.0 runs on the production-preview landing route yielded mobile medians of 92 Performance, 100 Accessibility, 96 Best Practices, and 91 SEO; desktop medians were 100, 100, 96, and 91. This meets approved category thresholds for the indexable landing route only. Discovery and authenticated routes were not measured in Lighthouse because the preview had no configured Supabase backend.
+- A non-disclosing high-confidence credential-pattern scan found no matches in the non-ignored working tree or Git history diffs. `.env.local` remained ignored and untracked; the history path-name scan found only `.env.example`.
+- The latest GitHub Actions run remains successful run 46963588322 on the already-pushed M4 commit; it predates the local, uncommitted M5 changes. There is no GitHub Actions result for this M5 work.
+- After developer authorization for local-only hardening, inspection of the three internal definer helpers exposed a separate issue: the Unicode casefold and whitespace lookup tables also had RLS disabled and writable API grants. A new corrective migration preserved the applied helper migration, enabled RLS, and restricted API roles to SELECT. Both migrations remain local-only; the current focused tests and 184-assertion database suite pass.
+- The developer confirmed one free project slot and separately approved `pingpal-demo-eu` creation. It has not yet been created because secure database-password entry/setup still needs a safe local interaction.
+- A focused read-only source security review of the ACL migrations/tests, related definer wrappers, RLS/Realtime and application authorization paths reported no actionable findings. The review did not access hosted projects or run tests, and it does not replace penetration testing or hosted authorization validation.
+- The local 113-assertion pgTAP suite and independent-connection concurrency suite had passed earlier in M5 and were not rerun after final UI/test-only changes.
+
+### Lessons and follow-up
+
+- A test that checks tab order should assert the intended visible navigation flow, not assume a particular hidden/closed-menu focus destination without verifying it.
+- Lighthouse medians are meaningful only for the routes and data state actually measured. A landing-page pass cannot stand in for discovery, authenticated-route, or hosted-platform performance.
+- A clean secret-pattern scan and ignored environment file reduce exposure risk but do not replace review of application authorization, environment handling, and hosted configuration.
+- Keep comprehensive security review, hosted authorization/email, policy decisions, participant studies, and deployment as gates before unrestricted production or real-user research. For the controlled academic demonstration, document explicitly which checks are deferred; do not imply they passed.
+- For an approved hosted migration, verify the project reference/region and exact pending migration list, dry-run, then apply only the approved pair. Confirm remote migration history and focused authorization properties without retrieving account or profile content.
+- A controlled academic demonstration may defer extensive performance, penetration, usability, SMTP, and legal-policy work, but those items must remain labeled deferred and must not be presented as passed or as unrestricted production readiness.
+
 ## Future entries
 
 For each later session, add the actual date, session identifier, evidence source, observation, lesson, and follow-up. If no new lesson is supported by evidence, record that none was identified rather than filling the record with speculation.

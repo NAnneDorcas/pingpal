@@ -1,19 +1,21 @@
 import { createBrowserRouter } from "react-router";
 import AppShell from "./layout/AppShell";
 import NotFoundPage from "./pages/NotFoundPage";
-import LandingPage from "../features/landing/LandingPage";
 import AuthProvider from "../features/auth/AuthProvider";
-import RegisterPage from "../features/auth/RegisterPage";
-import LoginPage from "../features/auth/LoginPage";
-import VerifyEmailPage from "../features/auth/VerifyEmailPage";
-import ProfilePage from "../features/profile/ProfilePage";
 import RequireAuth from "./guards/RequireAuth";
-import PlayerDiscoveryPage from "../features/discovery/pages/PlayerDiscoveryPage";
-import PublicPlayerProfilePage from "../features/discovery/pages/PublicPlayerProfilePage";
-import InboxPage from "../features/messaging/pages/InboxPage";
-import ConversationPage from "../features/messaging/pages/ConversationPage";
-import AdminReportsPage from "../features/messaging/pages/AdminReportsPage";
-import AdminReportCasePage from "../features/messaging/pages/AdminReportCasePage";
+import {
+  AdminReportCasePage,
+  AdminReportsPage,
+  ConversationPage,
+  InboxPage,
+  LandingPage,
+  LoginPage,
+  PlayerDiscoveryPage,
+  ProfilePage,
+  PublicPlayerProfilePage,
+  RegisterPage,
+  VerifyEmailPage,
+} from "./routePages";
 
 export const appRoutes = [
   {

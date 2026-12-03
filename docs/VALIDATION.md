@@ -4,7 +4,7 @@ The canonical requirements and planned case IDs are in [REQUIREMENTS.md](./REQUI
 
 ## Status
 
-This document records the approved validation strategy established in M1.2 and actual technical-foundation checks completed in M1.3. The developer approved M1.3 on 2026-11-30, completing Milestone 1. M1.2 evidence is limited to the documentation/design checks reported in its session record. M1.3 application evidence is recorded below; database, product-feature, and usability testing are not claimed. Approval does not convert unperformed validation into passed results.
+This document records the approved validation strategy established in M1.2 and actual evidence through M5, which is currently in progress for a controlled academic demonstration. M1.1–M4 are approved; M5 has no final human approval. Evidence categories are kept separate: automated local tests, hosted probes, developer-reported manual checks, security review, performance results, and unperformed/human-gated checks. Approval does not convert unperformed validation into passed results.
 
 ## Quality layers and gates
 
@@ -178,7 +178,7 @@ The workflow started local Supabase but did not pass `VITE_SUPABASE_URL` and `VI
 
 Correction: Playwright now supplies a fixed, non-secret `.invalid` Supabase URL and test-only `sb_publishable_...` key to its Vite server, independent of `.env.local` and hosted credentials. The login E2E test stubs the Auth rejection; discovery RPC mocks supply fictional data. Populated discovery content is awaited before desktop/mobile axe scans. Local `npm run test:e2e` passed all 14 tests, including populated discovery accessibility checks. The workflow also now runs the independent-connection database suite.
 
-The historical Actions run remains failed. A new GitHub-hosted run has not been triggered; verifying the workflow change on GitHub requires a future authorized push. Local Playwright and database checks passed with the same checked-in configuration and scripts.
+The historical run 46932361425 remains failed. The correction was subsequently exercised in GitHub Actions run [46963588322](https://github.com/NAnneDorcas/pingpal/actions/runs/46963588322), which succeeded through database reset/tests, concurrency tests, lint, type-check, unit tests, production build, and browser/accessibility smoke tests. This is GitHub-hosted confirmation of the correction, not a result for the later uncommitted M5 changes.
 
 ## M4 implementation evidence — 2026-12-02
 
@@ -236,7 +236,7 @@ The developer-reported manual participant-isolation, Realtime, block/report and 
 
 The developer approved M4 — Private Messaging and Safety on 2026-12-02. Approval accepts the milestone and the evidence recorded here; it does not convert developer-reported hosted browser observations into automated results or mark unperformed hosted authenticated/Realtime, broader security, performance, usability, SMTP, moderation-operations, retention/deletion or legal checks as passed.
 
-The M3 GitHub Actions correction is implemented and locally validated: the Playwright server gets deterministic fake Supabase public configuration, auth is mocked, and discovery axe tests wait for populated fictional results. Local Playwright passed 14/14. A successful GitHub-hosted run remains pending; no push was performed.
+The M3 GitHub Actions correction is implemented, locally validated, and confirmed by successful GitHub Actions run 46963588322. The Playwright server gets deterministic fake Supabase public configuration, auth is mocked, and discovery axe tests wait for populated fictional results. Local Playwright passed 14/14. No push was performed in this M5 session.
 
 The production build passes but warns that the JavaScript chunk is 599.96 kB, above Vite's 500 kB advisory threshold. Preserve bundle/code-splitting optimization as an M5 performance task.
 
@@ -246,6 +246,92 @@ The developer approved M2 — Authentication and Player Profiles on 2026-12-02.
 
 Approval applies to the implementation and the recorded validation evidence only. It does not convert developer-reported manual browser validation into automated test execution, or convert pending email-delivery/SMTP, broader security and usability checks into passed checks.
 
+## M5 implementation and validation — 2026-12-02
+
+M5 was accelerated to a controlled academic demonstration, not unrestricted public production. Vercel Hobby is preferred; the existing Stockholm Supabase development project is reused. The two ACL migrations were applied to that project after explicit approval. No separate `pingpal-demo-eu` project was created. Vercel project/environment state is unverified until dashboard authentication; no deployment was performed during this task.
+
+### Automated local results
+
+| Command/check | Outcome |
+|---|---|
+| `npm run lint` | Passed on the final source changes |
+| `npm run typecheck` | Passed on the final source changes |
+| `npm run test:unit` | Passed: 43 tests across 10 files |
+| `npm run test:e2e` | Passed: 14 Playwright tests, including populated fictional discovery, M2/M3/M4 regressions, mobile/desktop checks, and the corrected mobile keyboard-navigation assertion |
+| `npx supabase test db` | Passed after both local ACL corrections: 184 pgTAP assertions across seven SQL files, including 36 internal-helper ACL assertions and 35 Unicode lookup-table ACL assertions. |
+| `npm run supabase:test:concurrency` | Passed after the local ACL correction: 12 independent-connection conversation creates yielded one pair; 30 sender-wide concurrent sends across two conversations yielded 20 accepted; 18 concurrent messages received sequences 1–18; rolling expiry/boundary checks passed; send waiting behind a block was rejected. |
+| `npm audit --audit-level=high` | Passed: zero vulnerabilities in the current locked PingPal dependency tree |
+| `npm run build` | Passed: Vite 8.4.0; largest JavaScript chunk is 545.83 kB (159.67 kB gzip), down from 599.96 kB (177.73 kB gzip). Vite's 500 kB advisory remains. |
+| `vercel.json` structural check | Passed local JSON parse and presence checks for 10 header rules; no Vercel platform/deployment validation |
+
+These are local results. The E2E suite's Supabase endpoint/key are fixed non-secret mock values in Playwright configuration, independent of `.env.local` and hosted credentials. The production preview used empty Supabase configuration; discovery data and authenticated behaviors were not represented in Lighthouse by a live or seeded backend.
+
+### Lighthouse production-preview results
+
+Lighthouse 13.6.0 ran against the production preview at `http://127.0.0.1:4173/`, with simulated throttling and the requested 360×800 mobile / 1280×800 desktop viewports. Each cell below contains three independent process runs and the median.
+
+| Route / viewport | Performance runs (median) | Accessibility runs (median) | Best Practices runs (median) | SEO runs (median) |
+|---|---:|---:|---:|---:|
+| Landing `/`, mobile 360×800 | 92, 90, 96 (**92**) | 100, 100, 100 (**100**) | 96, 96, 96 (**96**) | 91, 91, 91 (**91**) |
+| Landing `/`, desktop 1280×800 | 100, 100, 100 (**100**) | 100, 100, 100 (**100**) | 96, 96, 96 (**96**) | 91, 91, 91 (**91**) |
+
+The approved Lighthouse median thresholds are met for the indexable landing route in both tested viewport modes. These results do not establish scores for discovery, player profiles, or authenticated routes. The preview had no Supabase configuration or populated backend, so those route states were not represented in Lighthouse; populated fictional discovery and axe checks were instead exercised in Playwright. No Vercel-hosted headers or deployment behavior were tested.
+
+### GitHub Actions
+
+The latest workflow run at this check was run [46963588322](https://github.com/NAnneDorcas/pingpal/actions/runs/46963588322), run #5 on `main`, concluded `success`. Its job steps for database reset, database/RLS tests, independent-connection concurrency, lint, type-check, unit tests, build, and browser/accessibility smoke tests all succeeded. The run predates uncommitted M5 changes; those changes have local validation only. Do not claim a GitHub-hosted run of this M5 work.
+
+### Stockholm hosted configuration — 2026-12-03
+
+- Authenticated `supabase projects list` verified `pingpal-dev-eu`, project ref `bmkyrrglpkvudzkcckha`, region `eu-north-1` (Stockholm), active/healthy. The London project was not targeted.
+- Before applying changes, remote migration history showed only `20261203000002_m5_internal_helper_execute_acl.sql` and `20261203000003_m5_unicode_lookup_table_acl.sql` pending. `npx supabase db push --linked --dry-run` listed exactly those two migrations. Following the developer's explicit approval, `npx supabase db push --linked --yes` applied exactly that pair. A subsequent `npx supabase migration list --linked` showed both IDs present remotely and locally.
+- Read-only remote probes confirmed: anonymous direct execution of `pingpal_is_verified_eligible(uuid)` is false; authenticated direct execution of `pingpal_pair_lock(uuid,uuid)` is false; authenticated `send_message(uuid,text)` execution remains true; RLS is enabled on `unicode15_casefold_mappings`; anonymous INSERT on that lookup table is false. The complete role/function/table matrix is covered by local pgTAP tests; this is a focused hosted probe, not a full hosted authorization suite.
+- Aggregate-only privacy check returned one Auth account, all account email-verification timestamps present, and one player profile. No email, profile, contact, message, or report values were queried. The developer specified the existing account is fictional for demonstration; its identity was not independently inspected. Reconsider using the project if this assumption changes.
+- Local `.env.local` metadata inspection returned only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`; the URL host matches Stockholm, the key uses the publishable prefix, and no service-role/secret/password variable name is present. Values were not printed.
+
+### Vercel setup status
+
+- `vercel.json` parsed successfully and contains one SPA rewrite and ten header rules, including security headers and route-specific noindex headers. No deployed-host response was tested.
+- Vercel dashboard opened to its login page. No authenticated Vercel session, CLI installation, or local project link is present; remote project/account configuration is unverified. The developer must authenticate before account-bound setup can proceed.
+- Required browser variables are `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` only. Configure them in Production and Preview scopes after authentication; use the existing local values without pasting them into chat. Do not add any private credential.
+- After the deployment URL exists, add only that exact origin and verification callback to the Supabase Auth redirect allowlist. Mandatory email verification remains enabled.
+
+### Bundle optimization
+
+Route-level lazy loading is implemented in `src/app/routePages.tsx`, with an accessible loading status in the shared shell. Compared with the recorded M4 baseline:
+
+| Measurement | Before | After | Change |
+|---|---:|---:|---:|
+| Largest JS chunk, minified | 599.96 kB | 545.83 kB | −54.13 kB (−9.0%) |
+| Largest JS chunk, gzip | 177.73 kB | 159.67 kB | −18.06 kB (−10.2%) |
+
+The 500 kB advisory still appears, so optimization is partial rather than complete. No user-perceived performance claim is made from bundle size alone.
+
+### Security and credential exposure
+
+- `npm audit` found zero dependency vulnerabilities.
+- `git check-ignore -v .env.local` confirmed `.env.local` is ignored; the tracked-file check listed only `.env.example`, not private environment files. No credential value was printed or entered into chat.
+- A high-confidence credential-pattern scan of the non-ignored working tree and Git history diffs found no matches; the only sensitive-looking historical path was `.env.example`. The scan did not expose values. This is a targeted pattern scan, not proof that every possible secret format is absent.
+- A prior local privilege inspection found that the internal `SECURITY DEFINER` helpers `pingpal_is_verified_eligible(uuid)`, `pingpal_pair_lock(uuid, uuid)`, and `pingpal_is_moderator(uuid)` lacked explicit restrictions on client/API-role execution. Corrective migration `20261203000002_m5_internal_helper_execute_acl.sql` revoked execution from `PUBLIC`, `anon`, `authenticated`, and `service_role` while retaining owner execution.
+- The pre-correction helper exposure was triaged as high severity: arbitrary UUID calls could disclose eligibility/moderator predicates and the pair-lock helper could be abused for transaction contention. A separate local catalog inspection found both Unicode lookup tables had RLS disabled and writable API-role grants; this was triaged as medium severity because it allowed clients to alter shared normalization/search behavior. Both issues were corrected locally without editing previously applied migrations.
+- Follow-up local catalog inspection found that `unicode15_casefold_mappings` and `unicode15_whitespace_codepoints` had RLS disabled and broad writable API-role grants. A separate corrective migration, `20261203000003_m5_unicode_lookup_table_acl.sql`, enables RLS, revokes broad grants, and gives `anon`, `authenticated`, and `service_role` SELECT-only access through explicit policies. The migration owner retains maintenance rights. Its 35 focused assertions passed.
+- Both ACL migrations were applied to the isolated local database and then to the verified Stockholm project after explicit approval. They have not been applied to London or any other hosted project.
+- A focused read-only M5 source security review covered the two corrective migrations and tests, related `SECURITY DEFINER` wrappers and grants, RLS/Realtime policies, and application authentication, messaging, and report authorization paths. It reported no actionable findings in the reviewed scope. This review did not access hosted projects or execute tests; its source findings are complemented by the independent local test runs recorded here.
+- No penetration test, full hosted authorization matrix, authenticated hosted messaging/Realtime regression, or email-delivery test was completed. These remain distinct from the scoped source review, focused remote probes, and local automated tests.
+
+### Hosting, privacy, and human validation
+
+- The developer changed the accelerated M5 direction to reuse `pingpal-dev-eu` for a controlled fictional-data demonstration; no `pingpal-demo-eu` project was created. Aggregate-only checks found one verified Auth account and one profile. No identity data was inspected; the developer specified the account is fictional. London was not modified.
+- Resend is preferred by the approved plan, but no provider account, sender domain, SMTP credential, email delivery, or SMTP robustness check was configured/run. No purchase was made.
+- Consent materials and draft privacy/retention/account-deletion/moderation options are prepared in [USABILITY_TEST_PLAN.md](./USABILITY_TEST_PLAN.md) and [POLICY_REVIEW_DRAFTS.md](./POLICY_REVIEW_DRAFTS.md). No participant was recruited; neither the two-person hallway study nor the separate 3–5 player study was conducted.
+- Hosted M2/M4 checks previously reported by the developer are retained as developer-reported manual evidence. No new authenticated hosted regression, browser Realtime test, hosted authorization matrix, email verification/SMTP test, or policy operation test was performed during M5.
+- Vercel SPA fallback, security headers, and noindex rules are structurally checked but not verified on a Vercel host. `noindex` is not access control. No deployment was performed during this task; remote Vercel project state is unverified and dashboard authentication is required.
+- Privacy, retention, account-deletion processing, legal obligations, report categories, moderator staffing/escalation, and research-note retention remain unapproved.
+
+### Release-readiness status
+
+**Not ready for unrestricted public production.** Accelerated controlled-demo scope is configured on the existing Stockholm project, but deployment is pending Vercel account authentication, environment setup, developer commit/push, and post-deployment checks. The two approved ACL migrations are applied to Stockholm and confirmed by migration history and focused remote probes. Further Lighthouse and bundle work, comprehensive security/penetration testing, hallway/prospective-player studies, custom SMTP, and comprehensive legal-policy review are explicitly deferred for the academic demo. M5 is not complete until Vercel deployment and the completion report are finalized.
+
 ## Release-gate dependencies
 
-Before real users: select age-assurance method if stronger than self-declaration; approve rate thresholds/abuse operations; report categories, moderator authorization and operational workflow; account/message/report retention and deletion; applicable legal/privacy obligations; and an EU hosting region. Record these as decisions before configuring services or claiming release readiness.
+Before real users: decide age assurance if stronger than self-declaration; define report-submission abuse controls; approve report categories, moderator authorization and operational workflow; define account/message/report and research-note retention/deletion; review applicable legal/privacy obligations and data-residency/backup locations; verify hosting response headers and indexing; complete hosted authenticated testing; and conduct consented usability evaluation. Record decisions and evidence before claiming any release readiness.

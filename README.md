@@ -28,13 +28,15 @@ The initial repository README described a human-controlled workflow using Claude
 
 ## Development status
 
-M1.1 — Documentation and Governance, M1.2 — UX and Architecture, and M1.3 — Technical Foundation are implemented, reviewed, and approved (2026-11-30). Milestone 1 is complete. M2 — Authentication and Player Profiles and M3 — Player Discovery and Filtering were implemented and approved on 2026-12-02. M4 — Private Messaging and Safety was implemented, locally/hosted-validated, and approved on 2026-12-02. Automated local tests, hosted anonymous authorization probes, and developer-reported authenticated manual checks are recorded separately; automated authenticated hosted/Realtime, broader security and usability checks remain outstanding. M5 remains unstarted.
+M1.1 — Documentation and Governance, M1.2 — UX and Architecture, and M1.3 — Technical Foundation are implemented, reviewed, and approved (2026-11-30). Milestone 1 is complete. M2 — Authentication and Player Profiles, M3 — Player Discovery and Filtering, and M4 — Private Messaging and Safety were implemented and approved on 2026-12-02.
 
-The M3 GitHub Actions discovery-test correction is implemented and locally validated; successful GitHub-hosted workflow execution is still pending. The production build passes with a JavaScript chunk-size warning tracked for M5 performance optimization.
+M5 — Accelerated Completion and Deployment is in progress for a controlled academic demonstration, not unrestricted public production. The two approved ACL corrective migrations were applied to `pingpal-dev-eu` in Stockholm (`eu-north-1`) on 2026-12-03 and confirmed in remote migration history; essential remote permission probes passed. Aggregate-only checks found one verified Auth account and one player profile; no email addresses or profile fields were read. The developer identified the existing verified account as fictional for demonstration, and no separate demo project was created. Route-level lazy loading reduced the largest production JavaScript chunk from 599.96 kB to 545.83 kB (gzip: 177.73 kB to 159.67 kB); the build-size advisory remains. Vercel response configuration is prepared and structurally checked, but project setup and deployment are pending account authentication.
+
+The M3 GitHub Actions correction is confirmed successful in the latest CI run, [run 46963588322](https://github.com/NAnneDorcas/pingpal/actions/runs/46963588322), but that run predates uncommitted M5 changes. Local database tests pass 184 pgTAP assertions across seven files; remote migration history and focused permission probes confirm the two ACL corrections on Stockholm. Vercel account authentication and deployment remain outstanding. Custom SMTP, additional Lighthouse and bundle work, comprehensive penetration testing, usability studies, and legal-policy review are deferred for this academic demonstration. Evidence categories remain distinct in [VALIDATION.md](./docs/VALIDATION.md).
 
 The five milestones are M1 Foundation and governance (M1.1 Documentation and governance, M1.2 UX and architecture, M1.3 Technical foundation), M2 Authentication and profiles, M3 Player discovery, M4 Messaging and safety, and M5 Release readiness. Each stage requires its own human review and approval.
 
-M1.3 introduces only the technical foundation and landing experience; no authentication, profiles, discovery, messaging, moderation, or product-feature test results are claimed. Validation targets are not measured results. Actual M1.3 check outcomes are recorded in the [session report](./docs/sessions/2026-11-30-m1.3-technical-foundation.md); checks not run remain pending.
+M1.3 introduced the technical foundation and landing experience; M2–M4 later implemented authentication/profiles, discovery, and messaging/safety. Validation targets are not measured results. Historical M1.3 check outcomes are recorded in the [session report](./docs/sessions/2026-11-30-m1.3-technical-foundation.md); later evidence is in [VALIDATION.md](./docs/VALIDATION.md).
 
 ## Documentation
 
@@ -43,6 +45,8 @@ M1.3 introduces only the technical foundation and landing experience; no authent
 - [Problem definition](./docs/PROBLEM_DEFINITION.md) and [requirements](./docs/REQUIREMENTS.md)
 - [UX specification](./docs/UX.md), [wireframe gallery](./docs/wireframes/README.md), and [architecture](./docs/ARCHITECTURE.md)
 - [Validation strategy](./docs/VALIDATION.md), [test plan](./docs/TESTPLAN.md), and [usability protocols](./docs/USABILITY_TEST_PLAN.md)
+- [Academic completion report](./docs/ACADEMIC_COMPLETION_REPORT.md)
+- [Draft policy options for human/legal review](./docs/POLICY_REVIEW_DRAFTS.md)
 - [Local setup](./docs/SETUP.md)
 - [Decisions](./docs/DECISIONS.md), [contribution rules](./docs/CONTRIBUTIONS.md), and [learning record](./docs/LEARNINGS.md)
 - [Agent workflow](./AGENTS.md) and [Copilot instructions](./.github/copilot-instructions.md)

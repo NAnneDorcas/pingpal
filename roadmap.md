@@ -9,7 +9,7 @@ The canonical product definition is [docs/PRODUCT.md](./docs/PRODUCT.md).
 | **M2 — Authentication and profiles** | Verified player accounts and owner-controlled profiles | Registration/login/logout; profile creation/editing; supported city/sport/skill choices; opt-in contact data | Auth, ownership, and privacy acceptance checks pass |
 | **M3 — Player discovery** | Players can find relevant partners | Public profiles; city/sport/skill filtering; profile recency; responsive loading/empty/error/success states | Discovery requirements and privacy checks pass |
 | **M4 — Messaging and safety** | Players can privately coordinate and manage unsafe interactions | Persisted/realtime one-to-one messages; history; unread indicators; blocking and reporting | Participant-authorization, block/report, and messaging privacy checks pass |
-| **M5 — Release readiness** | Evidence-based release decision | End-to-end quality, accessibility, performance, dependency security, RLS/privacy, real usability, operations | Gate report accepted; any deployment separately approved |
+| **M5 — Final validation and deployment** | Controlled academic demonstration readiness, not unrestricted production | Regression, accessibility, performance, security/privacy, dependency and credential checks, consent-based usability, hosted/demo preparation, policies, documentation | M5 in progress; security authorization, hosted resources, human studies/policies, and deployment each retain their own gates |
 
 ## M1 stage breakdown
 
@@ -33,11 +33,17 @@ Implement verified email/password registration, mandatory email verification, lo
 
 ### M3 — Player discovery and filtering
 
-Implement public fictional player cards and profiles, trimmed partial display-name search, Unicode 15.1.0 full case folding, multi-select city/sport/skill filters, AND/OR semantics, same-row sport/skill matching, load-more pagination, result counts and allowlisted public contact data. **Status: implemented and approved by the developer on 2026-12-02.** Outstanding performance, broader security, usability and email-delivery checks remain separate gates. M4 — Private Messaging and Safety was implemented and approved on 2026-12-02. M5 remains unstarted.
+Implement public fictional player cards and profiles, trimmed partial display-name search, Unicode 15.1.0 full case folding, multi-select city/sport/skill filters, AND/OR semantics, same-row sport/skill matching, load-more pagination, result counts and allowlisted public contact data. **Status: implemented and approved by the developer on 2026-12-02.** Outstanding performance, broader security, usability and email-delivery checks remain separate gates. M4 — Private Messaging and Safety was implemented and approved on 2026-12-02; M5 has since started.
 
 ### M4 — Private messaging and safety
 
-Implement persisted one-to-one conversations, sequence-ordered history, unread markers, Realtime updates, bidirectional blocking, exact-subject profile/message reports, and server-enforced atomic 20-per-rolling-60-second sender rate limits. **Status: implemented and approved by the developer on 2026-12-02.** Automated local checks, local independent-connection concurrency tests, hosted anonymous authorization probes and developer-reported authenticated manual checks are recorded separately. Automated authenticated hosted/Realtime checks, broader security, usability and policy gates remain pending. The M3 CI correction is locally validated and awaits a successful GitHub Actions run.
+Implement persisted one-to-one conversations, sequence-ordered history, unread markers, Realtime updates, bidirectional blocking, exact-subject profile/message reports, and server-enforced atomic 20-per-rolling-60-second sender rate limits. **Status: implemented and approved by the developer on 2026-12-02.** Automated local checks, local independent-connection concurrency tests, hosted anonymous authorization probes and developer-reported authenticated manual checks are recorded separately. Automated authenticated hosted/Realtime checks, broader security, usability and policy gates remain pending. The M3 CI correction is confirmed successful in the latest Actions run 46963588322.
+
+### M5 — Final validation and deployment
+
+The developer approved an accelerated controlled academic demonstration using existing `pingpal-dev-eu` in Stockholm and Vercel Hobby. The two corrective ACL migrations were applied to Stockholm after explicit approval and confirmed in remote history. No separate `pingpal-demo-eu` project was created. Vercel account authentication is required before project/environment setup and deployment.
+
+Route-level lazy loading reduced the largest production JS chunk from 599.96 kB (177.73 kB gzip) to 545.83 kB (159.67 kB gzip); the 500 kB Vite warning remains. Prior landing-route Lighthouse medians met approved targets; further route measurements are deferred. Both ACL corrective migrations are applied to the verified Stockholm `pingpal-dev-eu` project and confirmed in remote history, with focused remote permission probes passing. The full local database suite passes 184 pgTAP assertions across seven files. The existing dev project is reused with fictional verified account data per developer direction; one verified account and one profile were confirmed using aggregate-only queries. Vercel SPA fallback/security/noindex configuration is structurally checked, but Vercel authentication, environment setup, and deployment remain pending. M5 is in progress; see [VALIDATION.md](./docs/VALIDATION.md).
 
 ## Cross-milestone validation gates
 
@@ -45,6 +51,6 @@ Approved targets are Lighthouse performance ≥90, Lighthouse accessibility ≥9
 
 Planned validation also includes ESLint, TypeScript type checking, production build, Vitest, Playwright, dependency security audits, Supabase RLS tests, authentication/messaging privacy tests, and real usability testing. These are plans, not reported results. Each item is marked passed only after actual successful execution.
 
-The current production build passes but reports a 599.96 kB JavaScript chunk above Vite's 500 kB advisory threshold; optimize in M5.
+The current production build passes but reports a 545.83 kB JavaScript chunk above Vite's 500 kB advisory threshold after route-level code splitting. Further measured optimization remains open in M5.
 
 No milestone date, user feedback, test result, team contribution, or release status is inferred by this roadmap.

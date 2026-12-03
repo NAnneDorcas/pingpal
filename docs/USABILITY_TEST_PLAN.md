@@ -95,3 +95,41 @@ These ratings are descriptive only; no satisfaction threshold is approved. Repor
 ## Reporting template for a future completed study
 
 A completed study report should include actual date, protocol version, approved recruitment description, participant count and anonymized codes, consent procedure, prototype/build tested, task wording, actual task results/times, ratings, anonymized observations, analysis method, limitations, data handling, and decisions made from evidence. Until a study occurs, leave results unreported rather than filling this section with hypothetical findings.
+
+## M5 facilitator materials — draft, not approved for recruitment
+
+These materials are a practical starting point, not a legal consent form. The developer must approve the protocol, participant information, storage location, and retention procedure before recruitment. No participant has been recruited or tested as part of preparing this draft.
+
+### Read-aloud information and consent check
+
+> We are evaluating a student project prototype called PingPal, not evaluating you. The session takes about 15 minutes for the hallway study or 25–35 minutes for the prospective-player study. Taking part is voluntary. You can skip a question or stop at any time without giving a reason. We will use fictional profiles and messages and will not ask for your passwords, email address, phone number, social handles, or private messages. We plan to take anonymized notes only; audio or video recording is not planned. Before we begin, we will explain where notes are kept and how long they are retained. Those data-handling details must be approved before recruitment.
+
+Do not begin until the participant has had an opportunity to ask questions and gives affirmative, unpressured consent. If the participant declines or withdraws, stop and do not retain session notes that identify them. Do not collect a signature or contact details in this research record unless a separately approved procedure requires it.
+
+### Anonymous session worksheet
+
+| Field | Record |
+|---|---|
+| Protocol | Hallway / Prospective-player |
+| Session date | Actual date only |
+| Participant code | H01/H02 or C01–C05; never a name |
+| Age screen | 18–35 confirmed by participant: yes/no; do not record birth date |
+| Consent | Affirmative before tasks: yes/no; stop if no |
+| Prototype/build | Actual revision or build identifier |
+| Task | Exact task number and wording used |
+| Outcome | Completed / not completed / stopped |
+| Discovery time | Actual seconds from instruction to matching profile opened; record failure separately |
+| Observations | Brief behavior only; separate observation from interpretation |
+| Rating | Actual 1–5 response or “not asked”; do not infer |
+| Data handling | Approved storage location and scheduled disposition, once decided |
+
+Keep any consent record separate from anonymized observations. Do not write real contact details, account identifiers, passwords, sensitive disclosures, or message content into this worksheet. If a participant unexpectedly shares such information, do not copy it into notes.
+
+### Close-out questions
+
+- What felt clear or unclear?
+- Was there any point where you were unsure what would happen next?
+- Did the privacy choices and safety actions make sense?
+- What would you change first?
+
+Ask questions neutrally; record the participant's actual words only when useful and permitted by the approved note-taking procedure. Report the sample size, unsuccessful tasks, contradictory observations, and limitations alongside any summary.

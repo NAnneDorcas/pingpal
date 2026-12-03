@@ -6,7 +6,7 @@ The canonical product definition is [PRODUCT.md](./PRODUCT.md). This document tr
 
 Requirements, tasks, and test cases below define the expected behavior and traceability; execution status is recorded separately in [VALIDATION.md](./VALIDATION.md) and dated session records.
 
-M1.2 UX and Architecture was approved on 2026-11-30. M1.3 technical foundation and M2 authentication/player profiles, M3 player discovery/filtering, and M4 private messaging/safety were approved and implemented. M4 was approved on 2026-12-02. Local automated results, anonymous hosted probes, developer-reported authenticated manual checks, and unperformed automated hosted/performance/security/usability/email-delivery validation are recorded as distinct evidence.
+M1.2 UX and Architecture was approved on 2026-11-30. M1.3 technical foundation and M2 authentication/player profiles, M3 player discovery/filtering, and M4 private messaging/safety were approved and implemented. M5 is in progress for a controlled academic demonstration. M5 evidence distinguishes local automated checks, hosted probes, developer-reported manual checks, unperformed security/email/usability work, and deployment gates in [VALIDATION.md](./VALIDATION.md).
 
 - Functional IDs: `FR-xx`; non-functional IDs: `NFR-xx`.
 - User stories: `US-xx`.
@@ -60,6 +60,7 @@ M1.2 UX and Architecture was approved on 2026-11-30. M1.3 technical foundation a
 | NFR-16 | Public profile views return only explicitly approved profile fields and opted-in contacts. They exclude auth/private columns, do not bypass intended RLS, and are tested against anonymous and authenticated roles. | US-03, US-05 | M2-PRIVACY-01, M2-RLS-01, M5-PRIVACY-01 | TC-PUBLIC-VIEW-COLUMNS, TC-EMAIL-PRIVATE, TC-CONTACT-DEFAULT |
 | NFR-17 | Database constraints and authorized server-side operations enforce two distinct participants, one conversation per unordered pair, valid conversation membership for messages, unique monotonically increasing per-conversation message sequences, participant-specific monotonic read sequences, and participant-only realtime delivery. | US-07–US-10 | M4-MSG-01, M4-MSG-02, M4-RLS-01 | TC-MSG-UNIQUE, TC-MSG-TWO-PARTICIPANTS, TC-MSG-SENDER, TC-MSG-SEQUENCE, TC-MSG-UNREAD-ORDER, TC-REALTIME-UNAUTH |
 | NFR-18 | Message creation cannot bypass server-enforced rate limits or bilateral block checks through direct table writes. Send, block, and unblock for the same canonical pair use a shared transaction-level serialization mechanism and recheck authorization after acquiring it. Functions use safe privileges, explicit authorization checks, controlled execution grants, and least privilege; moderator privileges cannot be self-assigned. | US-08, US-10, US-13 | M4-ABUSE-01, M4-RLS-01, M5-SECURITY-01 | TC-DIRECT-WRITE-RATE, TC-BLOCK-BIDIRECTIONAL, TC-MSG-CONCURRENT-BLOCK, TC-MSG-CONCURRENT-RATE, TC-DB-FUNCTION-PRIVS, TC-MODERATOR-NO-SELF-GRANT |
+| NFR-19 | For the controlled academic demonstration, the landing page may be indexed when appropriate; player discovery/profile and authenticated routes carry `noindex, nofollow`. Security headers and SPA fallback are configured for hosting. Crawler directives are not authorization and do not replace RLS or authentication. | US-16 | M5-DEPLOY-01 | TC-SEO-NOINDEX, TC-SECURITY-HEADERS, TC-SPA-REWRITE |
 
 ## User stories and acceptance criteria
 
@@ -252,6 +253,7 @@ The test cases below are planned only. A mapping is considered covered when a fu
 | NFR-16 | US-03, US-05 | M1.2-ARCH-01, M2-PRIVACY-01 | TC-PUBLIC-VIEW-COLUMNS, TC-EMAIL-PRIVATE, TC-CONTACT-DEFAULT |
 | NFR-17 | US-07–US-10 | M1.2-ARCH-01, M4-MSG-01, M4-MSG-02, M4-RLS-01 | TC-MSG-UNIQUE, TC-MSG-TWO-PARTICIPANTS, TC-MSG-SENDER, TC-REALTIME-UNAUTH |
 | NFR-18 | US-08, US-10, US-13 | M1.2-ARCH-01, M4-ABUSE-01, M4-RLS-01, M5-SECURITY-01 | TC-DIRECT-WRITE-RATE, TC-BLOCK-BIDIRECTIONAL, TC-DB-FUNCTION-PRIVS, TC-MODERATOR-NO-SELF-GRANT |
+| NFR-19 | US-16 | M5-DEPLOY-01 | TC-SEO-NOINDEX, TC-SECURITY-HEADERS, TC-SPA-REWRITE |
 | NFR-13 | US-11–US-15 | M1.2-ARCH-01, M5-PRIVACY-01 | TC-RETENTION-REVIEW, TC-DELETE-REQUEST |
 | NFR-15 | Cross-cutting | M1.3-APP-01 | TC-LANGUAGE |
 
@@ -312,9 +314,12 @@ The test cases below are planned only. A mapping is considered covered when a fu
 | TC-USABILITY-DISCOVERY | With consenting adults and the fixed matching task, record individual timing, median, completion rate, and failures; target median <300 seconds. |
 | TC-TEST-DATA / TC-SECRET-SCAN | Verify fictional fixtures and scan for committed/exposed secrets. |
 | TC-REGION-REVIEW / TC-RETENTION-REVIEW | Record approved EU region, data-residency review, retention, deletion, and applicable legal/privacy review before release. |
+| TC-SEO-NOINDEX | Verify on the deployed host that discovery/profile and authenticated routes return the approved noindex directive while the landing page is indexable only when approved; do not treat this as access control. |
+| TC-SECURITY-HEADERS | Verify deployed response headers and ensure the production browser still loads the app and connects only to approved Supabase origins. A local JSON syntax check is not deployment evidence. |
+| TC-SPA-REWRITE | Directly load and refresh approved SPA routes on the deployed host; verify the fallback returns the app without bypassing server/database authorization. |
 | TC-UX-STATES | Exercise loading, empty, success, and error states; failures are not represented as success. |
 | TC-LANGUAGE | Verify English is the initial interface language and added localization is not introduced without approval. |
 
 ## Pending decisions and release gates
 
-Registration currently requires an explicit 18+ self-declaration, not verified age assurance. Stronger age-assurance methods and minimum-data design must be approved before authentication implementation if required. Numeric rate-limit thresholds and operational abuse controls, report categories/administrator access, retention periods, account/message/report deletion treatment, and applicable legal/privacy obligations must be resolved before real-user release. The exact EU Supabase region must be confirmed before service setup. Unicode data version and implementation parity must be pinned before search implementation. These are explicit implementation/release gates, not assumptions that tests have passed.
+Registration continues to require email verification and an explicit 18+ self-declaration; the latter is not age verification. Stronger age assurance remains deferred. The approved 20-per-rolling-60-second message limit and existing authorization controls remain in force. On 2026-12-03, the two ACL corrective migrations were applied to the verified Stockholm project after explicit approval and confirmed in remote migration history; focused remote authorization probes passed. The full local database suite passes 184 assertions. Broader hosted authorization/Realtime coverage and penetration testing are deferred, not passed. The existing project is reused for a controlled fictional-data demonstration; aggregate checks found one verified Auth account and one profile, without exposing identity fields. Vercel deployment is pending account authentication and configuration. SMTP, additional Lighthouse/bundle work, consent-based usability studies, comprehensive policy/legal review, and unrestricted production readiness are deferred.

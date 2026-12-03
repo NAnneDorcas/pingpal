@@ -5,7 +5,7 @@
 This is the sanitized, repository-preserved version of the approved development plan. It contains project decisions and stage gates, not machine-specific workspace details or credentials.
 
 - Current status: M1.1 — Documentation and Governance was implemented, reviewed, and approved by the developer on 2026-11-30.
-- M1.2 — UX and Architecture and M1.3 — Technical Foundation were implemented, reviewed, and approved by the developer on 2026-11-30. M1.1 is also approved; Milestone 1 is complete. M2 — Authentication and Player Profiles was implemented and approved on 2026-12-02. M3 — Player Discovery and Filtering was implemented and approved on 2026-12-02.
+- M1.2 — UX and Architecture and M1.3 — Technical Foundation were implemented, reviewed, and approved by the developer on 2026-11-30. M1.1 is also approved; Milestone 1 is complete. M2 — Authentication and Player Profiles, M3 — Player Discovery and Filtering, and M4 — Private Messaging and Safety were implemented and approved on 2026-12-02. M5 — Final Validation and Deployment is in progress for a controlled academic demonstration, not unrestricted production.
 - This is a new PingPal implementation. Do not reuse source code from the previous project or use Lovable.
 - The original planning artifact outside the repository is preserved unchanged.
 
@@ -160,7 +160,7 @@ Deliver React/TypeScript/Vite, React Router, Tailwind, npm lockfile, safe option
 
 Acceptance: clean-checkout setup and required checks are reproducible; shell and S-01 landing page meet approved layout/accessibility checks; app starts without Supabase credentials; results have evidence and limitations. No feature-level test is called passed before execution. Status: implemented, locally validated, and approved by the developer on 2026-11-30. See [the M1.3 session record](./sessions/2026-11-30-m1.3-technical-foundation.md) for evidence and limitations.
 
-M1.1, M1.2, and M1.3 are approved; Milestone 1 is complete. M2 — Authentication and Player Profiles, M3 — Player Discovery and Filtering, and M4 — Private Messaging and Safety were implemented and approved on 2026-12-02. M5 has not started.
+M1.1, M1.2, and M1.3 are approved; Milestone 1 is complete. M2 — Authentication and Player Profiles, M3 — Player Discovery and Filtering, and M4 — Private Messaging and Safety were implemented and approved on 2026-12-02. Accelerated M5 is in progress: both ACL migrations were applied to the verified Stockholm project after approval, and focused remote authorization probes passed. The existing dev project is reused with fictional verified account data per developer direction. Vercel setup/deployment awaits account authentication; extended Lighthouse, bundle, SMTP, usability, penetration testing and comprehensive legal-policy review are deferred. Evidence and limits are in [VALIDATION.md](./VALIDATION.md).
 
 ### M2 — Authentication and profiles
 
@@ -178,7 +178,7 @@ Implement verified-user one-to-one text conversations with unique participant pa
 
 ### M5 — Release readiness and validation
 
-Complete end-to-end, accessibility, performance, dependency, RLS, auth/messaging privacy, real usability, privacy/legal, operations, and release-gate validation. Optimize the production JavaScript bundle reported at 599.96 kB against Vite's 500 kB advisory threshold. Deployment requires separate approval.
+Accelerated M5 targets a controlled academic demonstration using existing `pingpal-dev-eu` in Stockholm and Vercel Hobby. Both approved ACL migrations are applied remotely; migration history and focused permission probes confirm the expected state. Local database tests pass 184 assertions. The project has one verified Auth account and one profile by aggregate count only; no personal fields were inspected, and the developer directed that existing verified accounts are fictional. Vercel SPA rewrite, security headers and noindex rules are in `vercel.json`; account authentication is required to add the two public Vite environment variables and deploy. No commit/push has been performed. Additional Lighthouse/bundle optimization, SMTP, usability studies, penetration testing and comprehensive legal-policy review are deferred. Full status is in [VALIDATION.md](./VALIDATION.md).
 
 ## Approved validation targets
 

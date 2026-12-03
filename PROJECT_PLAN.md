@@ -34,7 +34,7 @@ The owner supplied these estimated baselines: partner discovery takes 24–72 ho
 
 ## Proposed technology
 
-The selected direction is React, TypeScript, Vite, React Router, Tailwind CSS, npm with `package-lock.json`, Supabase Auth/PostgreSQL/Realtime, Vitest, Playwright, axe-core, Lighthouse, and GitHub Actions. PostgreSQL RPC plus RLS is the approved initial server-side authorization approach; the M1.2 schema/policy proposal is documentation only and must be reviewed before implementation. Prefer an EU-based Supabase hosting region; exact region selection remains pending.
+The selected direction is React, TypeScript, Vite, React Router, Tailwind CSS, npm with `package-lock.json`, Supabase Auth/PostgreSQL/Realtime, Vitest, Playwright, axe-core, Lighthouse, and GitHub Actions. PostgreSQL RPC plus RLS is the approved server-side authorization approach. The existing development project is verified in Stockholm (`eu-north-1`); data-residency, backup-location, and legal review remain release gates.
 
 Rationale: Vite supports a focused client application without introducing an unneeded server framework; React Router supports planned multi-screen navigation; Supabase combines identity, relational persistence, and realtime delivery; npm provides a conventional locked dependency workflow. Prefer EU hosting, but select the exact available region during approved technical setup. Tailwind CSS version, Node version, Supabase local-development setup, hosting, and deployment remain to be decided/documented in the appropriate later stage.
 
@@ -61,7 +61,7 @@ GitHub Copilot is the selected AI development assistant. For every task, present
 - **M1.2 UX and architecture:** hypothetical personas, full journeys, paired mobile/desktop wireframes for the fourteen requested screens, navigation/states/messaging flows, accessibility, separate usability protocols, system architecture, proposed schema/security boundaries, six SVG diagrams, and validation/traceability. Implemented, reviewed, and approved by the developer on 2026-11-30.
 - **M1.3 Technical foundation:** React/TypeScript/Vite, React Router, Tailwind, npm lockfile, safe Supabase environment boundary, ESLint/type checks, Vitest, Playwright, axe-core, CI, accessible responsive shell, and relevant validation. Implemented, reviewed, and approved by the developer on 2026-11-30.
 
-M1.1, M1.2, and M1.3 are approved; Milestone 1 is complete (2026-11-30). M2 — Authentication and Player Profiles, M3 — Player Discovery and Filtering, and M4 — Private Messaging and Safety were implemented and approved on 2026-12-02. M5 has not started.
+M1.1, M1.2, and M1.3 are approved; Milestone 1 is complete (2026-11-30). M2 — Authentication and Player Profiles, M3 — Player Discovery and Filtering, and M4 — Private Messaging and Safety were implemented and approved on 2026-12-02. M5 — Final Validation and Deployment is in progress for a controlled academic demonstration. It is not approved as unrestricted public production.
 
 ### M2 — Authentication and player profiles
 
@@ -79,7 +79,13 @@ Implement verified-user one-to-one text conversations with unique participant pa
 
 ### M5 — Release readiness and validation
 
-Complete end-to-end flows, accessibility/manual keyboard review, performance and responsive checks, dependency audit, Supabase RLS/auth/messaging privacy tests, real consent-based usability testing, privacy/operational review, and a release decision. Track the production-build warning (599.96 kB JavaScript chunk exceeds the 500 kB advisory threshold) for code-splitting/performance optimization. Deployment remains separately approval-gated.
+Complete end-to-end flows, accessibility/manual keyboard review, performance and responsive checks, dependency audit, Supabase RLS/auth/messaging privacy tests, consent-based usability testing, privacy/operational review, and a release decision.
+
+**Approved M5 target:** controlled academic demonstration; Vercel Hobby is the preferred frontend host and the existing Stockholm Supabase project remains the development backend. The developer confirmed one free project slot and separately approved creating a fictional-data-only `pingpal-demo-eu` project in Stockholm; creation is still pending secure local database-password entry. Hosted migrations and Vercel deployment still require separate approval. This scope does not authorize unrestricted public production use.
+
+**Implementation progress:** route-level lazy loading reduced the largest JavaScript chunk from 599.96 kB (177.73 kB gzip) to 545.83 kB (159.67 kB gzip), but Vite's 500 kB advisory remains. Three-run Lighthouse medians meet targets for the indexable landing route on mobile and desktop; discovery and authenticated routes have not been measured. Vercel SPA fallback, security headers, and `X-Robots-Tag: noindex, nofollow` rules are prepared in `vercel.json`; they have not been verified on Vercel. Latest GitHub Actions run 46963588322 succeeded on the M4 commit and predates uncommitted M5 changes.
+
+**Accelerated M5 status:** the two approved ACL corrections are applied to `pingpal-dev-eu` in Stockholm (`eu-north-1`); remote migration history and focused permission probes confirm the change. The project is reused as the controlled fictional-data backend, with aggregate-only inspection showing one verified Auth account and one profile. No separate demo project or London change occurred. Vercel headers and SPA routing are prepared in `vercel.json`; Vercel account authentication, environment-variable setup, and deployment remain pending. Further Lighthouse/bundle work, SMTP, usability, penetration testing, and comprehensive legal-policy review are deferred. M5 is not final until the controlled deployment and final documentation are complete.
 
 ## Gate report requirements
 
@@ -100,4 +106,4 @@ Keep `docs/LEARNINGS.md` and records in `docs/sessions/` current with actual dat
 
 ## Current status
 
-M1.1 — Documentation and Governance, M1.2 — UX and Architecture, and M1.3 — Technical Foundation were approved on 2026-11-30; Milestone 1 is complete. M1.3 local checks are reported only where actually run. M2 — Authentication and Player Profiles was approved on 2026-12-02. Automated tests, developer-reported manual browser validation and remaining email-delivery/SMTP, security and usability checks remain explicitly distinguished.
+M1.1 — Documentation and Governance, M1.2 — UX and Architecture, and M1.3 — Technical Foundation were approved on 2026-11-30; Milestone 1 is complete. M2–M4 were approved on 2026-12-02. M5 is in progress for controlled academic demonstration readiness. Automated local tests, hosted probes, developer-reported manual tests, and unperformed email/SMTP, security, Lighthouse, policy, usability, and deployment checks remain explicitly distinguished.

@@ -25,3 +25,6 @@ M3 implementation and hosted validation are recorded in [2026-12-02-m3-player-di
 M3 final human approval is recorded in [2026-12-02-m3-final-approval.md](./2026-12-02-m3-final-approval.md).
 M4 implementation and hosted validation are recorded in [2026-12-02-m4-private-messaging-safety.md](./2026-12-02-m4-private-messaging-safety.md).
 M4 final human approval is recorded in [2026-12-02-m4-final-approval.md](./2026-12-02-m4-final-approval.md).
+M5 controlled-demonstration implementation and validation are recorded in [2026-12-02-m5-controlled-demonstration.md](./2026-12-02-m5-controlled-demonstration.md), including the 2026-12-03 Stockholm ACL application and accelerated deployment preparation. Deployment remains pending Vercel account authentication and user commit/push; extended validation and policy decisions are documented as deferred.
+
+The accelerated M5 configuration, Stockholm migration, and Vercel authentication gate are recorded in [2026-12-03-m5-accelerated-completion.md](./2026-12-03-m5-accelerated-completion.md).

@@ -81,13 +81,13 @@ test("mobile landing page is accessible with navigation closed and open", async 
   await expect(menuButton).toHaveAttribute("aria-expanded", "false");
   await expect(discoverLink).toBeHidden();
 
-  await menuButton.focus();
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Explore players" })).toBeFocused();
   await expectNoSeriousOrCriticalAxeViolations(page);
 
-  await menuButton.click();
+  await menuButton.focus();
+  await page.keyboard.press("Enter");
   await expect(menuButton).toHaveAttribute("aria-expanded", "true");
   await expect(discoverLink).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(discoverLink).toBeFocused();
   await expectNoSeriousOrCriticalAxeViolations(page);
 });

@@ -31,3 +31,7 @@ Record new contributions only when evidenced by the actual approved work, review
 ## Review expectations
 
 Review product scope, privacy, authorization, accessibility, test evidence, and documentation accuracy. Copilot-assisted review is supplementary; record the actual prompt and findings, the developer's decision, corrections, and retest only when they occur. No person should be credited for an unverified suggestion or task.
+
+## M5 contribution evidence status
+
+M5 work is recorded in its dated session record with the actual developer approval and changes. No new individual contribution is attributed to the original team members by this implementation session. Verify any team-member contribution through their own reviewed work or explicit evidence; do not infer it from repository ownership, project membership, or the AI assistant's activity.

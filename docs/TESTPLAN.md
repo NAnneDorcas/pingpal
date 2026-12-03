@@ -4,7 +4,7 @@ The canonical requirements and case catalogue are in [REQUIREMENTS.md](./REQUIRE
 
 ## Status and scope
 
-This document specifies planned tests; it does not claim tests were run. There is no application, Supabase migration, test fixture, or test harness in M1.2. Use fictional data only. Do not mark any case passed without a recorded successful execution.
+This document is the test catalogue; it does not itself claim any case passed. The M1–M4 application, local migrations, fictional fixtures, and test harness exist. M5 execution evidence is recorded separately in [VALIDATION.md](./VALIDATION.md). Use fictional data only, and do not mark a case passed without recorded successful execution.
 
 M1.2 design task IDs:
 
@@ -19,6 +19,8 @@ These are documentation task references, not implementation authorization. Appli
 M3 player discovery was implemented and validated on 2026-12-02. Automated coverage includes Unicode 15.1.0 case folding, trim behavior, combined filters, same-row sport/skill matching, pagination, public RPC allowlists and anonymous write denial. Developer usability, Lighthouse and broader hosted security validation remain outstanding.
 
 M4 private messaging and safety was implemented and validated locally on 2026-12-02. Automated database coverage includes 113 M2/M3/M4 pgTAP assertions plus the independent-connection suite in `scripts/test-db-concurrency.mjs`. The latter concurrently tests conversation creation, the sender-wide rolling limit across conversations, message sequence allocation, send/block serialization, and exact/near-boundary event expiry. The developer reported successful authenticated hosted browser checks listed in VALIDATION.md; automated hosted authenticated and Realtime checks remain unperformed.
+
+M5 added local-only ACL regressions: internal `SECURITY DEFINER` helpers must be owner-executable only while approved wrappers retain their grants, and Unicode lookup tables must use RLS with API-role SELECT-only access. The corrected database suite passes 184 pgTAP assertions; details and scope limits are in [VALIDATION.md](./VALIDATION.md).
 
 ## Requirements-to-design-to-test traceability
 
@@ -47,6 +49,7 @@ All case IDs are planned and link to the detailed catalogue in [REQUIREMENTS.md]
 | NFR-16 | US-03, US-05 | S-07–S-09 | Explicit public views; no private fields or RLS bypass | TC-PUBLIC-VIEW-COLUMNS, TC-EMAIL-PRIVATE, TC-CONTACT-DEFAULT |
 | NFR-17 | US-07–US-10 | S-10, S-11 | Two participant FKs, pair uniqueness, sender validation, Realtime authorization | TC-MSG-UNIQUE, TC-MSG-TWO-PARTICIPANTS, TC-MSG-SENDER, TC-REALTIME-UNAUTH |
 | NFR-18 | US-08, US-10, US-13 | S-11, S-13, S-15 | Narrow hardened RPC, no direct message write, directional block, restricted role grant | TC-DIRECT-WRITE-RATE, TC-BLOCK-BIDIRECTIONAL, TC-DB-FUNCTION-PRIVS, TC-MODERATOR-NO-SELF-GRANT |
+| NFR-19 | US-16 | M5-DEPLOY-01 | Vercel SPA fallback, security headers, and crawler directives | TC-SEO-NOINDEX, TC-SECURITY-HEADERS, TC-SPA-REWRITE |
 
 ## Planned test suites
 
@@ -82,6 +85,8 @@ Run against an approved local/test Supabase/PostgreSQL environment with syntheti
 13. Reports are not readable by submitter or reported user; authorized moderator can read/review/resolve. Admin roles cannot be self-created.
 14. Concurrent same-reporter/same-exact-subject report submissions produce one unresolved row using partial unique indexes; both responses are neutral. Verify separate message subjects, profile vs. message, different reporters, and a new submission after resolution.
 15. Deletion request status is visible only to the requesting user and approved processing role.
+16. Internal helper functions are not directly executable by `PUBLIC`, `anon`, `authenticated`, or `service_role`; owner execution remains available, and wrapper RPCs retain only their intended grants.
+17. Unicode lookup tables have RLS enabled, are readable through explicit policies for required API roles, deny API-role writes and public-schema object creation, and remain maintainable by the migration owner.
 
 ### Ordering and unread-state concurrency tests
 
@@ -115,6 +120,10 @@ Playwright scenarios, after an application exists:
 
 Use the exact target and recording conditions in [VALIDATION.md](./VALIDATION.md). Run `npm audit` and inspect dependency findings only after an approved manifest/lockfile exists. Copilot review is captured with its actual prompt and findings; reviewers must not invent results or replace test execution.
 
+### Hosting and indexing checks
+
+The controlled-demo Vercel configuration is separate from application authorization. Test the actual deployed host for SPA fallback on direct navigation/refresh, expected response security headers, `noindex, nofollow` on discovery/profile/authenticated routes, and the approved landing-page indexing behavior. A JSON parse, local preview, or frontend route guard is not proof that the hosted rules work; noindex is never an access-control mechanism.
+
 ### Usability
 
 Use the distinct protocols in [USABILITY_TEST_PLAN.md](./USABILITY_TEST_PLAN.md): two-person hallway evaluation for interface/navigation and 3–5 prospective client validation for product usefulness and target outcomes. Neither has been conducted.
@@ -125,4 +134,4 @@ Use fictional identities, synthetic supported-city profiles, synthetic sport/ski
 
 ## Execution record
 
-Current M1.2 status: **planned specifications only; application tests not run**. Execution evidence and failures must be appended to the actual session/validation records after a future approved implementation/test task.
+This catalogue defines expected cases and does not itself claim any case passed. M2–M4 application work is implemented and approved; local M5 validation, including the ACL regressions above, is recorded in [VALIDATION.md](./VALIDATION.md). Hosted, human, and policy-gated cases remain unperformed unless explicitly reported there.

@@ -1,15 +1,15 @@
 # PingPal system and database architecture
 
-The canonical product and privacy requirements are [PRODUCT.md](./PRODUCT.md) and [REQUIREMENTS.md](./REQUIREMENTS.md). M1.3, M2, M3 and M4 private messaging/safety are implemented and approved. M4 approval does not imply completion of authenticated hosted automation, broader security review, performance, usability, SMTP or unresolved moderation/legal policy validation.
+The canonical product and privacy requirements are [PRODUCT.md](./PRODUCT.md) and [REQUIREMENTS.md](./REQUIREMENTS.md). M1.3 and M2–M4 are implemented and approved. M5 is preparing a controlled academic demonstration, not unrestricted public production. M5 approval does not imply completion of authenticated hosted automation, broader security review, performance, usability, SMTP, or unresolved moderation/legal policy validation.
 
 ## Status and decisions
 
 - Approved stack direction: React, TypeScript, Vite, React Router, Tailwind CSS, Supabase Auth, PostgreSQL, and Realtime.
 - Approved initial authorization approach: PostgreSQL RPC plus Row Level Security (RLS). Supabase Edge Functions are not in the approved baseline; use would require separate human approval.
-- Supabase region preference is EU-based. Exact region and residency review remain pending before project setup/real-user release.
+- The approved development Supabase project `pingpal-dev-eu` is in Stockholm (`eu-north-1`). Data-residency, backup-location, and legal review remain pending before real-user release.
 - Age gate is an explicit 18+ self-declaration, not age verification. No date of birth is collected. Stronger age assurance remains a pending decision.
-- Numeric rate limits, report categories/operations, data retention, deletion processing, applicable legal/privacy obligations, and moderation staffing remain pending.
-- Approved text policies: registration passwords are at least 12 Unicode code points; biographies are at most 300 code points after NFC normalization; messages are at most 2,000 code points and cannot be empty/Unicode-whitespace-only. Unicode search uses trimmed NFC + locale-independent full case folding + substring matching. Pin one Unicode data version before implementation.
+- The sender-wide limit of 20 accepted messages per rolling 60-second window is approved. Report-submission limits/operations, categories, data retention, deletion processing, applicable legal/privacy obligations, and moderator staffing remain pending.
+- Approved text policies: registration passwords are at least 12 Unicode code points; biographies are at most 300 code points after NFC normalization; messages are at most 2,000 code points and cannot be empty/Unicode-whitespace-only. Unicode search uses trimmed NFC + locale-independent full case folding + substring matching using the implemented Unicode 15.1.0 data.
 - M4 implementation is recorded in migration `20261203000000_m4_messaging_safety.sql`; moderation operations, report categories, retention/deletion and legal obligations remain pending decisions.
 
 ## System context and components
@@ -205,12 +205,30 @@ The approved password minimum is configured at registration and enforced by Auth
 
 See [deployment-architecture.svg](./diagrams/deployment-architecture.svg).
 
-- Provider-neutral static HTTPS hosting for Vite production assets with SPA route fallback.
-- Separate local/test/production Supabase projects and credentials if later approved; use fictional fixtures in non-production.
+- Vercel Hobby is the developer-approved preferred frontend platform for the controlled academic demonstration. Vercel routing/header preparation is in `vercel.json`; no Vercel project or deployment exists.
+- Retain the existing Stockholm Supabase development project. A separate fictional-data-only `pingpal-demo-eu` project is conditional on verified free-project availability and separate creation approval; current project inventory does not establish available capacity.
+- SPA route fallback returns `index.html`; security response headers are configured for Vercel. Player discovery/profile and account/auth routes receive `X-Robots-Tag: noindex, nofollow`; this is crawler guidance only and never an authorization control.
+- Separate local/test/demo/production Supabase projects and credentials if later approved; use fictional fixtures in non-production.
 - Browser runtime receives only Supabase project URL and publishable/anon key through public environment variables. These are not secrets, but all access still relies on RLS.
 - Service-role and database owner credentials remain server/operator-only and are never placed in Vite `VITE_*` variables, static assets, CI logs, or repository files.
-- GitHub Actions can later lint, type-check, build, and test; deployment is separately approval-gated.
-- Prefer EU Supabase region; exact region, storage/backup residency, hosting provider, and legal/privacy review remain pending.
+- Latest GitHub Actions run 46963588322 passed all workflow steps, including database/concurrency, lint, type-check, unit tests, build, and browser/accessibility smoke tests.
+- Hosted M5 migrations have since been separately approved and applied to Stockholm. Vercel Hobby is approved for the controlled demo, but account authentication and deployment are still pending. No London or paid resource is authorized.
+
+### Route loading and SEO boundaries
+
+The shared application shell and auth provider stay eager; feature pages are React-lazy-loaded through `src/app/routePages.tsx` and rendered with an accessible status fallback. This reduces route code loaded with the initial shell without treating client-side route guards as security boundaries.
+
+The landing page may be indexed when suitable. Discovery pages, public player profiles, profile management, messaging, moderator routes, and account/auth routes are marked `noindex, nofollow` by deployment response headers. Search-engine directives do not hide data or replace RLS, authentication, or access control. The header rules have been syntax-checked locally but not verified on Vercel.
+
+### M5 security review status
+
+A local privilege review found that `pingpal_is_verified_eligible(uuid)`, `pingpal_pair_lock(uuid, uuid)`, and `pingpal_is_moderator(uuid)` lacked explicit restrictions on direct API-role execution. With developer approval, migration `20261203000002_m5_internal_helper_execute_acl.sql` revoked execution from `PUBLIC`, `anon`, `authenticated`, and `service_role` on the isolated local database while retaining owner execution. The helpers and legitimate wrapper RPCs are owned by `postgres`, are `SECURITY DEFINER`, and set `search_path` to `pg_catalog, public`. Anonymous callers cannot execute the wrappers; authenticated and `service_role` grants remain on the approved wrappers, which invoke the helpers under their owner context.
+
+A separate local catalog review found that `unicode15_casefold_mappings` and `unicode15_whitespace_codepoints` had RLS disabled and broad API-role table grants. The follow-up migration `20261203000003_m5_unicode_lookup_table_acl.sql` enables RLS, revokes broad grants, and gives `anon`, `authenticated`, and `service_role` explicit read-only access through SELECT policies. Lookup values are static normalization data, not personal data. The migration owner retains maintenance rights; API roles cannot write the tables or create objects in `public`.
+
+Both corrections were first applied and tested locally; with explicit approval, they were applied to `pingpal-dev-eu` in Stockholm (`eu-north-1`) on 2026-12-03. The remote migration history records both IDs. Remote read-only probes confirmed anonymous execution is denied for an internal helper, authenticated execution is denied for the internal pair-lock helper, the authenticated `send_message` wrapper remains executable, Unicode casefold-table RLS is enabled, and anonymous table inserts are denied. The full role matrix and owner/wrapper behavior passed the 184-assertion local pgTAP suite. No London resource was touched. This scoped validation does not constitute penetration testing, a complete hosted authorization matrix, or unrestricted production readiness.
+
+The existing Stockholm development project is being reused as the controlled demo backend. Aggregate-only queries found one email-verified Auth account and one profile; no email or profile values were retrieved. The developer specified that the existing verified account is fictional. This is not a separate demo project, so remove/disable any real user data before public access if that assumption changes.
 
 ## Diagram inventory
 
