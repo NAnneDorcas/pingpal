@@ -237,7 +237,7 @@ Each dated entry records the state at that time; later entries supersede earlier
 
 - The developer approved a controlled academic demonstration rather than unrestricted public production, preferred Vercel Hobby, retained Stockholm Supabase, and conditioned a separate fictional-only demo project on verified free-project capacity and separate approval.
 - Route-level lazy loading and an accessible page-loading status reduced the largest production JavaScript chunk from 599.96 kB (177.73 kB gzip) to 544.82 kB (159.43 kB gzip). The Vite 500 kB advisory remains, so this is a measured partial improvement rather than complete optimization.
-- The new Vercel routing/header file parses as JSON and contains the intended SPA fallback, security headers, and noindex route rules. No Vercel deployment exists, so platform behavior is not yet verified.
+- At the time this preparation entry was recorded, `vercel.json` parsed successfully and no Vercel deployment existed yet. The later 2026-12-03 live-host verification is recorded below.
 - Local M5 regression passed: 42 unit tests, 14 Playwright tests, 113 pgTAP assertions, the independent-connection concurrency suite, lint, type-check, production build, and `npm audit` with zero vulnerabilities.
 - GitHub Actions run 46963588322 subsequently passed all CI steps, including the M3 populated-discovery tests. It predates the uncommitted M5 modifications.
 - One exploratory Lighthouse mobile landing performance-only run scored 96. This is not the approved 3-run, four-category, route/device median validation; full Lighthouse measurements remain pending.
@@ -274,6 +274,25 @@ Each dated entry records the state at that time; later entries supersede earlier
 - Keep comprehensive security review, hosted authorization/email, policy decisions, participant studies, and deployment as gates before unrestricted production or real-user research. For the controlled academic demonstration, document explicitly which checks are deferred; do not imply they passed.
 - For an approved hosted migration, verify the project reference/region and exact pending migration list, dry-run, then apply only the approved pair. Confirm remote migration history and focused authorization properties without retrieving account or profile content.
 - A controlled academic demonstration may defer extensive performance, penetration, usability, SMTP, and legal-policy work, but those items must remain labeled deferred and must not be presented as passed or as unrestricted production readiness.
+
+## 2026-12-03 — Controlled Vercel deployment
+
+### Verified observations
+
+- The developer confirmed commit `e72dd48` was pushed. GitHub Actions run 47212225599 completed successfully on that exact commit, including local database/RLS and concurrency tests, lint, type-check, unit tests, production build, and Playwright/accessibility smoke tests.
+- With explicit developer approval, Vercel Hobby project `pingpal` was created and deployed to Production at `https://pingpal-nine.vercel.app`. The generated domain has a `-nine` suffix; the account-level workspace display name was not changed.
+- The deployed root and direct SPA routes returned HTTP 200. The browser rendered the fictional public player discovery result. Unauthenticated `/inbox` redirected to `/login`.
+- Vercel response headers were observed on the live host: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, the configured `Permissions-Policy`, and HSTS. Player/auth routes returned `X-Robots-Tag: noindex, nofollow`; the landing page did not receive that crawler restriction.
+- With explicit developer approval, only `https://pingpal-nine.vercel.app/**` was added to the Stockholm Auth redirect allow-list. The existing Site URL (`http://localhost:3000`) was left unchanged and Supabase's Confirm email setting remained enabled.
+- The available PingPal browser session still showed `/login` and redirected `/inbox` to `/login` after the developer indicated sign-in was completed. Therefore, authenticated sign-in was not independently verified. Do not equate that developer report with an observed authenticated session.
+- The live landing page contains stale copy saying discovery, accounts, and messaging are not yet available even though `/players` and `/login` render implemented features. Correct the copy before using the landing page as a current feature summary.
+
+### Lessons and follow-up
+
+- Verify the exact pushed commit's CI status before deployment, then smoke-test the live host rather than treating local `vercel.json` validation as deployment evidence.
+- The Vercel project name can be `pingpal` while the personal workspace label remains the account holder's name. A platform-generated domain suffix may differ from the project name.
+- Add only the required Auth redirect allow-list entry; do not change the default Site URL or email-confirmation control as a shortcut.
+- A user-reported sign-in and an inspected browser session are different evidence sources. Record the mismatch and leave authenticated validation open until the session is observable.
 
 ## Future entries
 

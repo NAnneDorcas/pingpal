@@ -1,6 +1,6 @@
 # PingPal setup
 
-This guide covers local development and the accelerated M5 controlled-demonstration setup. M1–M4 are implemented and approved. The approved ACL corrections are applied to the existing Stockholm development project; public Vercel deployment remains pending account authentication. No separate hosted demo project has been created.
+This guide covers local development and the accelerated M5 controlled-demonstration setup. M1–M4 are implemented and approved. The approved ACL corrections are applied to the existing Stockholm development project; Vercel Hobby project `pingpal` is deployed at `https://pingpal-nine.vercel.app`. No separate hosted demo project has been created.
 
 ## Requirements
 
@@ -174,13 +174,21 @@ Authenticated Realtime and hosted test accounts require the existing Stockholm p
 
 - The controlled demo reuses `pingpal-dev-eu` in Stockholm; no separate demo project was created. Aggregate-only checks found one Auth account, verified email for the account, and one profile. No email, profile, message, or contact values were retrieved. The developer identified the existing verified account as fictional. This is still the development project, not a separately isolated production/demo environment.
 - Both M5 ACL migrations are recorded as applied remotely: `20261203000002_m5_internal_helper_execute_acl.sql` and `20261203000003_m5_unicode_lookup_table_acl.sql`. The current local migration history matches Stockholm. Focused remote read-only probes confirmed internal helper execution denial, Unicode-table RLS, anonymous write denial, and continued authenticated access to the messaging RPC.
-- `vercel.json` provides the SPA fallback, common security response headers, and `X-Robots-Tag: noindex, nofollow` for player/authenticated routes. Local JSON validation found one rewrite and ten header rules. Platform behavior remains unverified until deployed.
-- The local `.env.local` contains only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`; the URL points to Stockholm and the key has the publishable prefix. These are the only variables to configure in Vercel Production and Preview. Never add a database password, service-role key, secret key, SMTP secret, or other private credential to Vite variables or source.
-- The Vercel dashboard currently redirects to login; no Vercel CLI or local project link is present, so remote project/environment status is unverified. The developer must authenticate before project/environment setup can continue. Do not send login codes, passwords, or tokens in chat.
-- Preserve email verification. After obtaining the Vercel deployment URL, add only that exact origin and the verification callback to the Supabase Auth redirect allowlist, then verify the hosted flow with the existing fictional account.
+- Vercel Hobby project `pingpal` is deployed to Production at `https://pingpal-nine.vercel.app` from pushed commit `e72dd48`. GitHub Actions run 47212225599 passed on that commit. The project name is `pingpal`; the generated `vercel.app` hostname uses a `-nine` suffix, and the account-level workspace label was not changed.
+- Vercel Production and Preview use only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the verified Stockholm project. Never add a database password, service-role key, secret key, SMTP secret, or other private credential to Vite variables or source. `.env.local` remains ignored and untracked.
+- Live probes confirmed HTTP 200 for `/`, `/players`, `/login`, and `/inbox`; direct SPA routes load the app. Security headers were observed on the deployed host, and player/auth routes return `X-Robots-Tag: noindex, nofollow`. Unauthenticated `/inbox` redirects to `/login`.
+- With explicit approval, `https://pingpal-nine.vercel.app/**` was added to the Stockholm Auth redirect allow-list. The Site URL remains `http://localhost:3000`; the Supabase dashboard still shows Confirm email enabled. The inspected PingPal browser session remained unauthenticated, so a successful sign-in/verification flow is not claimed.
+- The landing page still contains stale copy saying discovery, accounts, and messaging are unavailable; update that copy before presenting the landing page as a current feature summary.
 - This is a controlled academic demonstration, not unrestricted public production. Additional Lighthouse and bundle work, comprehensive penetration testing, usability studies, custom SMTP, and comprehensive legal-policy review are explicitly deferred. No paid plan is approved.
 
-### Commit, push, and deployment runbook
+### Controlled-access completion — 2026-12-04
+
+- Vercel Authentication is enabled with Require Log In and All Deployments. Production and preview deployment URLs require an authorized Vercel account with project/team access; unauthenticated requests to the root and `/players` return HTTP 302 to Vercel SSO. No paid plan was added. Access for intended external evaluators must be granted through Vercel; Hobby has an external-user limit.
+- From an authenticated Vercel team-member browser session, `/players` loaded the single previously recorded fictional discovery profile from Stockholm and `/login` rendered the PingPal form. This verifies frontend routing and the Supabase discovery read path, not successful PingPal authentication.
+- Vercel Deployment Protection gates the hosted frontend, not direct requests to Supabase's intentionally public discovery API. Keep only fictional player data in the reused development project. The developer designated the existing account/profile fictional; this was not independently identity-verified.
+- The accelerated academic demonstration scope is complete. Supabase Auth email confirmation remains enabled, but authenticated sign-in, email delivery, and the previously listed M5 deferred checks remain unverified or deferred.
+
+### Future commit, push, and redeployment runbook
 
 The developer performs the commit and push. First review the worktree and whitespace, then stage only the intended PingPal project changes:
 
@@ -193,14 +201,14 @@ git commit -m "feat: prepare PingPal academic demonstration" -m "Co-authored-by:
 git push origin main
 ```
 
-In Vercel, import `NAnneDorcas/pingpal`, select the Hobby plan, use the Vite preset, build command `npm run build`, and output directory `dist`. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from the local setup to Production and Preview scopes; never add private credentials. Keep `vercel.json` so the SPA fallback, security headers, and crawler rules are applied. Deploy only the pushed, reviewed `main` revision. After deployment, verify direct-route refresh, headers, noindex behavior, Auth redirects, and one fictional-account sign-in before presenting the URL.
+Vercel is already connected to `NAnneDorcas/pingpal` and the `main` branch. Future pushed commits may trigger production deployments automatically. Keep the project on Hobby, use the Vite preset, `npm run build`, and `dist`. Configure only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for Production and Preview; never add private credentials. Keep `vercel.json` so SPA routing, security headers, and crawler rules remain active. Recheck direct-route behavior and headers after future configuration changes.
 
 ### Free-tier constraints checked for M5
 
 The following published limits inform the academic-demo option; they are not a guarantee of availability or suitability. Recheck the provider dashboards and terms before setup:
 
 - [Supabase Free](https://supabase.com/pricing) allows two active projects and may pause projects after inactivity. The authenticated CLI showed both `pingpal-dev-eu` and the London project active, but did not expose the organization plan. If this organization is on Free, there is no apparent active-project slot for `pingpal-demo-eu`; no project was paused, deleted, or modified.
-- [Vercel Hobby](https://vercel.com/docs/plans/hobby) is free and has monthly usage quotas (including 100 GB fast data transfer, 1 million CDN requests, and 4 active CPU-hours). Exceeding quotas may require waiting for a later usage window. No Vercel project or domain was verified in this workspace; account authentication is required to inspect or configure it.
+- [Vercel Hobby](https://vercel.com/docs/plans/hobby) is free and has monthly usage quotas (including 100 GB fast data transfer, 1 million CDN requests, and 4 active CPU-hours). Exceeding quotas may require waiting for a later usage window. The PingPal project is on Hobby and deployed at `https://pingpal-nine.vercel.app`; no paid upgrade or custom domain was used.
 - [Resend Free](https://resend.com/pricing) currently lists 3,000 transactional emails/month and a 100/day cap, SMTP relay, and up to three custom domains. Domain verification, sender identity, provider configuration, delivery behavior, and suitability for the actual verification flow have not been tested. Supabase default SMTP is restricted to 2 emails/hour and is not suitable evidence of robust delivery.
 
 No paid plan, custom domain, or provider purchase is approved.

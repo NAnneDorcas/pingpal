@@ -248,7 +248,7 @@ Approval applies to the implementation and the recorded validation evidence only
 
 ## M5 implementation and validation — 2026-12-02
 
-M5 was accelerated to a controlled academic demonstration, not unrestricted public production. Vercel Hobby is preferred; the existing Stockholm Supabase development project is reused. The two ACL migrations were applied to that project after explicit approval. No separate `pingpal-demo-eu` project was created. Vercel project/environment state is unverified until dashboard authentication; no deployment was performed during this task.
+At this point in the 2026-12-02 pre-deployment validation, M5 had been accelerated to a controlled academic demonstration, not unrestricted public production. Vercel Hobby was preferred; the existing Stockholm Supabase development project was reused. The two ACL migrations were applied to that project after explicit approval. No separate `pingpal-demo-eu` project was created. Vercel project/environment state was not yet verified because dashboard authentication and deployment had not occurred; the later 2026-12-03 deployment evidence is recorded below.
 
 ### Automated local results
 
@@ -279,7 +279,7 @@ The approved Lighthouse median thresholds are met for the indexable landing rout
 
 ### GitHub Actions
 
-The latest workflow run at this check was run [46963588322](https://github.com/NAnneDorcas/pingpal/actions/runs/46963588322), run #5 on `main`, concluded `success`. Its job steps for database reset, database/RLS tests, independent-connection concurrency, lint, type-check, unit tests, build, and browser/accessibility smoke tests all succeeded. The run predates uncommitted M5 changes; those changes have local validation only. Do not claim a GitHub-hosted run of this M5 work.
+At the time this earlier validation was recorded, workflow run [46963588322](https://github.com/NAnneDorcas/pingpal/actions/runs/46963588322), run #5 on `main`, was the latest and concluded `success`. Its job steps for database reset, database/RLS tests, independent-connection concurrency, lint, type-check, unit tests, build, and browser/accessibility smoke tests all succeeded. The later M5 commit and CI evidence are recorded in the Vercel deployment section below.
 
 ### Stockholm hosted configuration — 2026-12-03
 
@@ -291,10 +291,14 @@ The latest workflow run at this check was run [46963588322](https://github.com/N
 
 ### Vercel setup status
 
-- `vercel.json` parsed successfully and contains one SPA rewrite and ten header rules, including security headers and route-specific noindex headers. No deployed-host response was tested.
-- Vercel dashboard opened to its login page. No authenticated Vercel session, CLI installation, or local project link is present; remote project/account configuration is unverified. The developer must authenticate before account-bound setup can proceed.
-- Required browser variables are `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` only. Configure them in Production and Preview scopes after authentication; use the existing local values without pasting them into chat. Do not add any private credential.
-- After the deployment URL exists, add only that exact origin and verification callback to the Supabase Auth redirect allowlist. Mandatory email verification remains enabled.
+- `vercel.json` parsed successfully and contains one SPA rewrite and ten header rules, including security headers and route-specific noindex headers.
+- With explicit developer approval, Vercel Hobby project `pingpal` was created and deployed to Production at `https://pingpal-nine.vercel.app` from commit `e72dd48`. The generated hostname has a `-nine` suffix; the Vercel project itself is named `pingpal`.
+- GitHub Actions run [47212225599](https://github.com/NAnneDorcas/pingpal/actions/runs/47212225599), run #6 on `main`, completed with `success` on the deployed commit. Database/RLS, independent-connection concurrency, lint, type-check, unit tests, production build, and browser/accessibility smoke-test steps all succeeded.
+- The deployment uses only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Production and Preview. The local `.env.local` remains ignored and untracked; no service-role, database-password, SMTP, or other private credential was configured in the frontend.
+- Live `curl` probes returned HTTP 200 for `/`, `/players`, `/players/demo`, `/login`, and `/inbox`; the browser rendered the landing page, the fictional discovery result, and the login form. Unauthenticated navigation to `/inbox` redirected to `/login`.
+- Live responses included `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, and `Strict-Transport-Security: max-age=31536000`. The landing route was not noindexed; `/players`, `/players/*`, `/login`, and `/inbox` returned `X-Robots-Tag: noindex, nofollow`.
+- With explicit developer approval, `https://pingpal-nine.vercel.app/**` was added to the Stockholm Auth redirect allow-list. The Supabase Site URL remained `http://localhost:3000`; the dashboard still showed Confirm email enabled. The developer indicated sign-in was completed, but the browser session inspected after that report remained logged out and redirected `/inbox` to `/login`; authenticated sign-in is not independently verified. No email was sent or inspected during this check.
+- The deployed landing page still states that discovery, accounts, and private messaging are unavailable/planned, while `/players` and `/login` render implemented features. This stale copy should be corrected before presenting the landing page as a current feature summary.
 
 ### Bundle optimization
 
@@ -325,12 +329,23 @@ The 500 kB advisory still appears, so optimization is partial rather than comple
 - Resend is preferred by the approved plan, but no provider account, sender domain, SMTP credential, email delivery, or SMTP robustness check was configured/run. No purchase was made.
 - Consent materials and draft privacy/retention/account-deletion/moderation options are prepared in [USABILITY_TEST_PLAN.md](./USABILITY_TEST_PLAN.md) and [POLICY_REVIEW_DRAFTS.md](./POLICY_REVIEW_DRAFTS.md). No participant was recruited; neither the two-person hallway study nor the separate 3–5 player study was conducted.
 - Hosted M2/M4 checks previously reported by the developer are retained as developer-reported manual evidence. No new authenticated hosted regression, browser Realtime test, hosted authorization matrix, email verification/SMTP test, or policy operation test was performed during M5.
-- Vercel SPA fallback, security headers, and noindex rules are structurally checked but not verified on a Vercel host. `noindex` is not access control. No deployment was performed during this task; remote Vercel project state is unverified and dashboard authentication is required.
+- Vercel SPA fallback, security headers, and noindex rules were verified on the live Vercel host. `noindex` is not access control. The inspected browser session remained unauthenticated, so the authenticated application and email-verification flow are not claimed as tested.
 - Privacy, retention, account-deletion processing, legal obligations, report categories, moderator staffing/escalation, and research-note retention remain unapproved.
+
+### Final controlled-access verification — 2026-12-04
+
+- The Vercel project settings showed **Require Log In** enabled for Vercel Authentication. The deployment scope had previously been **Standard Protection**, which leaves production domains public. Changed the scope to **All Deployments** and saved it; Vercel confirmed “Vercel Authentication updated.” This is available on Hobby and did not require a paid upgrade.
+- Exact unauthenticated probes:
+  - `curl.exe -sS -o NUL -w 'root HTTP %{http_code}; redirect=%{redirect_url}\n' 'https://pingpal-nine.vercel.app/'` — HTTP 302 to Vercel SSO.
+  - `curl.exe -sS -o NUL -w 'players HTTP %{http_code}; redirect=%{redirect_url}\n' 'https://pingpal-nine.vercel.app/players'` — HTTP 302 to Vercel SSO.
+- In the authenticated Vercel team-member browser session, `/players` loaded one profile from the Stockholm Supabase backend and `/login` rendered the PingPal email/password form. This confirms the protected frontend routes and discovery-to-Supabase read path; it does not verify PingPal sign-in.
+- The previously recorded aggregate-only Stockholm inspection found one verified Auth account and one profile. The developer designated the account/profile as fictional. This session did not inspect identity or private account, contact, message, or report contents. The fictionality conclusion relies on that developer attestation, not independent identity verification.
+- Vercel Authentication gates the Vercel-hosted frontend. It does not replace Supabase RLS or prevent direct access to data intentionally public through the discovery API; use fictional data only. No active shareable links were listed in the project settings.
+- The Stockholm Auth redirect allow-list includes `https://pingpal-nine.vercel.app/**`; the Site URL remains `http://localhost:3000`, and email confirmation remains enabled. No PingPal credentials were submitted; successful authenticated app sign-in and email delivery remain unverified.
 
 ### Release-readiness status
 
-**Not ready for unrestricted public production.** Accelerated controlled-demo scope is configured on the existing Stockholm project, but deployment is pending Vercel account authentication, environment setup, developer commit/push, and post-deployment checks. The two approved ACL migrations are applied to Stockholm and confirmed by migration history and focused remote probes. Further Lighthouse and bundle work, comprehensive security/penetration testing, hallway/prospective-player studies, custom SMTP, and comprehensive legal-policy review are explicitly deferred for the academic demo. M5 is not complete until Vercel deployment and the completion report are finalized.
+**Complete for the accelerated controlled academic-demo scope only; not ready for unrestricted public production.** The production deployment is now gated behind Vercel Authentication for all deployment URLs, and the two approved ACL migrations are applied to Stockholm and confirmed by migration history and focused remote probes. Additional Lighthouse and bundle work, comprehensive security/penetration testing, hallway/prospective-player studies, custom SMTP, authenticated PingPal sign-in, and comprehensive legal-policy review are explicitly deferred or unverified. These are known limits, not passed checks.
 
 ## Release-gate dependencies
 

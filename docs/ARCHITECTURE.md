@@ -205,20 +205,20 @@ The approved password minimum is configured at registration and enforced by Auth
 
 See [deployment-architecture.svg](./diagrams/deployment-architecture.svg).
 
-- Vercel Hobby is the developer-approved preferred frontend platform for the controlled academic demonstration. Vercel routing/header preparation is in `vercel.json`; no Vercel project or deployment exists.
-- Retain the existing Stockholm Supabase development project. A separate fictional-data-only `pingpal-demo-eu` project is conditional on verified free-project availability and separate creation approval; current project inventory does not establish available capacity.
+- Vercel Hobby is the developer-approved frontend platform for the controlled academic demonstration. Project `pingpal` is deployed at `https://pingpal-nine.vercel.app` from commit `e72dd48`; Vercel routing and response headers in `vercel.json` were verified on the live host.
+- Retain the existing Stockholm Supabase development project for the controlled demo with fictional data. No separate `pingpal-demo-eu` project was created.
 - SPA route fallback returns `index.html`; security response headers are configured for Vercel. Player discovery/profile and account/auth routes receive `X-Robots-Tag: noindex, nofollow`; this is crawler guidance only and never an authorization control.
 - Separate local/test/demo/production Supabase projects and credentials if later approved; use fictional fixtures in non-production.
 - Browser runtime receives only Supabase project URL and publishable/anon key through public environment variables. These are not secrets, but all access still relies on RLS.
 - Service-role and database owner credentials remain server/operator-only and are never placed in Vite `VITE_*` variables, static assets, CI logs, or repository files.
-- Latest GitHub Actions run 46963588322 passed all workflow steps, including database/concurrency, lint, type-check, unit tests, build, and browser/accessibility smoke tests.
-- Hosted M5 migrations have since been separately approved and applied to Stockholm. Vercel Hobby is approved for the controlled demo, but account authentication and deployment are still pending. No London or paid resource is authorized.
+- GitHub Actions run 47212225599 passed all workflow steps, including database/concurrency, lint, type-check, unit tests, build, and browser/accessibility smoke tests, on the deployed commit.
+- Hosted M5 migrations were separately approved and applied to Stockholm. The production Auth redirect allow-list includes the Vercel origin; the Site URL remains unchanged and email confirmation is enabled. No London or paid resource was used.
 
 ### Route loading and SEO boundaries
 
 The shared application shell and auth provider stay eager; feature pages are React-lazy-loaded through `src/app/routePages.tsx` and rendered with an accessible status fallback. This reduces route code loaded with the initial shell without treating client-side route guards as security boundaries.
 
-The landing page may be indexed when suitable. Discovery pages, public player profiles, profile management, messaging, moderator routes, and account/auth routes are marked `noindex, nofollow` by deployment response headers. Search-engine directives do not hide data or replace RLS, authentication, or access control. The header rules have been syntax-checked locally but not verified on Vercel.
+The landing page may be indexed when suitable. Discovery pages, public player profiles, profile management, messaging, moderator routes, and account/auth routes are marked `noindex, nofollow` by deployed response headers. Search-engine directives do not hide data or replace RLS, authentication, or access control. The live root, player, login, and inbox routes returned HTTP 200; authenticated `/inbox` content was not tested because the inspected browser session remained logged out.
 
 ### M5 security review status
 
